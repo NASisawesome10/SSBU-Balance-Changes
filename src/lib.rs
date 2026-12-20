@@ -24,7 +24,7 @@
     mod zelda;
     mod mariod;
     mod pichu;
-    mod falco;
+    //mod falco;
     mod marth;
     mod lucina;
     mod younglink;

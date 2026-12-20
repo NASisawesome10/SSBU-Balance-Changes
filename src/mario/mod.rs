@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "mario", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn mario_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mario_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Active 5-11 → 4-11 (5.0 → 4.0)*/ sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -35,8 +33,7 @@ unsafe fn mario_utilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mario", script = "game_attacklw3", category = ACMD_GAME)]
-unsafe fn mario_dtilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mario_dtilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -55,8 +52,7 @@ unsafe fn mario_dtilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mario", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn mario_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mario_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 0.75);
@@ -85,8 +81,7 @@ unsafe fn mario_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mario", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn mario_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mario_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -123,8 +118,7 @@ unsafe fn mario_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mario", script = "game_attackhi4", category = ACMD_GAME)]
-unsafe fn mario_usmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mario_usmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             //execute(7);
@@ -155,8 +149,7 @@ unsafe fn mario_usmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mario_fireball", script = "game_regular", category = ACMD_GAME)]
-unsafe fn mario_fireball(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mario_fireball(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::ATTACK(fighter, 0, 0, Hash40::new("top"), 
@@ -178,8 +171,7 @@ unsafe fn mario_fireball(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mario", script = "game_specialhi", category = ACMD_GAME)]
-unsafe fn mario_uspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mario_uspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             WorkModule::is_flag(fighter.module_accessor, *FIGHTER_MARIO_STATUS_SPECIAL_HI_FLAG_CAPPY);
             //if(0xe1ba0(false, true)){;
@@ -311,8 +303,7 @@ unsafe fn mario_uspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mario", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn mario_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mario_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -335,14 +326,16 @@ unsafe fn mario_dashgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        mario_utilt, 
-        mario_dtilt, 
-        mario_uair, 
-        mario_dair, 
-        mario_usmash,
-        mario_fireball,
-        mario_uspecial, 
-        mario_dashgrab
-    );
+    smashline::Agent::new("mario")
+        .game_acmd("game_attackhi3", mario_utilt, smashline::Priority::Default)
+        .game_acmd("game_attacklw3", mario_dtilt, smashline::Priority::Default)
+        .game_acmd("game_attackairhi", mario_uair, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", mario_dair, smashline::Priority::Default)
+        .game_acmd("game_attackhi4", mario_usmash, smashline::Priority::Default)
+        .game_acmd("game_specialhi", mario_uspecial, smashline::Priority::Default)
+        .game_acmd("game_catchdash", mario_dashgrab, smashline::Priority::Default)
+        .install();
+    smashline::Agent::new("mario_fireball")
+        .game_acmd("game_regular", mario_fireball, smashline::Priority::Default)
+        .install();
 }

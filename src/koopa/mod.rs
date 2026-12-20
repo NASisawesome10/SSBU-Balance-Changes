@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "koopa", script = "game_landingairlw", category = ACMD_GAME)]
-unsafe fn koopa_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopa_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             /*
@@ -49,7 +47,5 @@ unsafe fn koopa_dair(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        //koopa_dair
-    );
+    
 }

@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "pichu", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn pichu_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pichu_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -38,8 +36,7 @@ unsafe fn pichu_ftilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pichu", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn pichu_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pichu_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -82,8 +79,7 @@ unsafe fn pichu_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pichu", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn pichu_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pichu_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -136,8 +132,7 @@ unsafe fn pichu_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pichu", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn pichu_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pichu_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             WorkModule::on_flag(fighter.module_accessor, /*Flag*/ *FIGHTER_STATUS_ATTACK_AIR_FLAG_ENABLE_LANDING);
@@ -171,8 +166,7 @@ unsafe fn pichu_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pichu", script = "game_specialn", category = ACMD_GAME)]
-unsafe fn pichu_nspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pichu_nspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 18.0);
             if macros::is_excute(fighter) {
@@ -183,8 +177,7 @@ unsafe fn pichu_nspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pichu", script = "game_specials", category = ACMD_GAME)]
-unsafe fn pichu_sspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pichu_sspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             //notify_event_msc_cmd(0x2127e37c07, *GROUND_CLIFF_CHECK_KIND_NONE);
@@ -212,8 +205,7 @@ unsafe fn pichu_sspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pichu", script = "game_specialhi2", category = ACMD_GAME)]
-unsafe fn pichu_uspecial2(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pichu_uspecial2(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             /*Recoil Damage 1.0% → 0.5%*/ macros::FT_ADD_DAMAGE(fighter, 0.5);
@@ -221,8 +213,7 @@ unsafe fn pichu_uspecial2(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pichu", script = "game_speciallwhit", category = ACMD_GAME)]
-unsafe fn pichu_dspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pichu_dspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             /*Recoil Damage 3.5% → 1.5%*/ macros::FT_ADD_DAMAGE(fighter, 1.5);
@@ -236,8 +227,7 @@ unsafe fn pichu_dspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pichu", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn pichu_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pichu_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -260,15 +250,15 @@ unsafe fn pichu_dashgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        pichu_ftilt, 
-        pichu_fair, 
-        pichu_bair, 
-        pichu_dair, 
-        pichu_nspecial, 
-        pichu_sspecial, 
-        pichu_uspecial2, 
-        pichu_dspecial, 
-        pichu_dashgrab
-    );
+    smashline::Agent::new("pichu")
+        .game_acmd("game_attacks3", pichu_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attackairf", pichu_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", pichu_bair, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", pichu_dair, smashline::Priority::Default)
+        .game_acmd("game_specialn", pichu_nspecial, smashline::Priority::Default)
+        .game_acmd("game_specials", pichu_sspecial, smashline::Priority::Default)
+        .game_acmd("game_specialhi2", pichu_uspecial2, smashline::Priority::Default)
+        .game_acmd("game_speciallwhit", pichu_dspecial, smashline::Priority::Default)
+        .game_acmd("game_catchdash", pichu_dashgrab, smashline::Priority::Default)
+        .install();
 }

@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "mariod", script = "game_attack13", category = ACMD_GAME)]
-unsafe fn mariod_jab3(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_jab3(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -35,8 +33,7 @@ unsafe fn mariod_jab3(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mariod", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn mariod_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -58,8 +55,7 @@ unsafe fn mariod_ftilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mariod", script = "game_attacks3hi", category = ACMD_GAME)]
-unsafe fn mariod_ftilthi(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_ftilthi(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -81,8 +77,7 @@ unsafe fn mariod_ftilthi(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mariod", script = "game_attacks3lw", category = ACMD_GAME)]
-unsafe fn mariod_ftiltlw(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_ftiltlw(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -105,8 +100,7 @@ unsafe fn mariod_ftiltlw(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mariod", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn mariod_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Active 5-11 → 4-11 (5.0 → 4.0)*/ sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -128,8 +122,7 @@ unsafe fn mariod_utilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mariod", script = "game_attacklw3", category = ACMD_GAME)]
-unsafe fn mariod_dtilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_dtilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -150,8 +143,7 @@ unsafe fn mariod_dtilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mariod", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn mariod_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -184,8 +176,7 @@ unsafe fn mariod_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mariod", script = "game_attacklw4", category = ACMD_GAME)]
-unsafe fn mariod_dsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_dsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -223,8 +214,7 @@ unsafe fn mariod_dsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mariod_drcapsule", script = "game_regular", category = ACMD_GAME)]
-unsafe fn mariod_pill(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_pill(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::ATTACK(fighter, 0, 0, Hash40::new("top"), 
@@ -246,8 +236,7 @@ unsafe fn mariod_pill(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "mariod", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn mariod_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn mariod_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -270,16 +259,18 @@ unsafe fn mariod_dashgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        mariod_jab3, 
-        mariod_ftilt, 
-        mariod_ftilthi, 
-        mariod_ftiltlw, 
-        mariod_utilt, 
-        mariod_dtilt, 
-        mariod_bair, 
-        mariod_dsmash, 
-        mariod_pill, 
-        mariod_dashgrab
-    );
+    smashline::Agent::new("mariod")
+        .game_acmd("game_attack13", mariod_jab3, smashline::Priority::Default)
+        .game_acmd("game_attacks3", mariod_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attacks3hi", mariod_ftilthi, smashline::Priority::Default)
+        .game_acmd("game_attacks3lw", mariod_ftiltlw, smashline::Priority::Default)
+        .game_acmd("game_attackhi3", mariod_utilt, smashline::Priority::Default)
+        .game_acmd("game_attacklw3", mariod_dtilt, smashline::Priority::Default)
+        .game_acmd("game_attackairb", mariod_bair, smashline::Priority::Default)
+        .game_acmd("game_attacklw4", mariod_dsmash, smashline::Priority::Default)
+        .game_acmd("game_catchdash", mariod_dashgrab, smashline::Priority::Default)
+        .install();
+    smashline::Agent::new("mariod_drcapsule")
+        .game_acmd("game_regular", mariod_pill, smashline::Priority::Default)
+        .install();
 }

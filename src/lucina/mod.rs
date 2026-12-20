@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "lucina", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn lucina_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn lucina_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             WorkModule::on_flag(fighter.module_accessor, /*Flag*/ *FIGHTER_STATUS_ATTACK_AIR_FLAG_ENABLE_LANDING);
@@ -42,8 +40,7 @@ unsafe fn lucina_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "lucina", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn lucina_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn lucina_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -74,8 +71,7 @@ unsafe fn lucina_bair(fighter: &mut L2CAgentBase) {
     }
 }
 
-#[acmd_script( agent = "lucina", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn lucina_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn lucina_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -109,8 +105,7 @@ unsafe fn lucina_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "lucina", script = "game_attackhi4", category = ACMD_GAME)]
-unsafe fn lucina_usmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn lucina_usmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -144,8 +139,7 @@ unsafe fn lucina_usmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "lucina", script = "game_attacklw4", category = ACMD_GAME)]
-unsafe fn lucina_dsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn lucina_dsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -201,8 +195,7 @@ unsafe fn lucina_dsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "lucina", script = "game_specials3s", category = ACMD_GAME)]
-unsafe fn lucina_sspecial3(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn lucina_sspecial3(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -233,8 +226,7 @@ unsafe fn lucina_sspecial3(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "lucina", script = "game_specialairs3s", category = ACMD_GAME)]
-unsafe fn lucina_sspecial3air(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn lucina_sspecial3air(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -265,8 +257,7 @@ unsafe fn lucina_sspecial3air(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "lucina", script = "game_catch", category = ACMD_GAME)]
-unsafe fn lucina_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn lucina_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -288,8 +279,7 @@ unsafe fn lucina_standinggrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "lucina", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn lucina_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn lucina_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -312,13 +302,13 @@ unsafe fn lucina_dashgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        lucina_fair, 
-        lucina_bair,
-        lucina_usmash, 
-        lucina_sspecial3, 
-        lucina_sspecial3air, 
-        lucina_standinggrab, 
-        lucina_dashgrab
-    );
+    smashline::Agent::new("lucina")
+        .game_acmd("game_attackairf", lucina_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", lucina_bair, smashline::Priority::Default)
+        .game_acmd("game_attackhi4", lucina_usmash, smashline::Priority::Default)
+        .game_acmd("game_specials3s", lucina_sspecial3, smashline::Priority::Default)
+        .game_acmd("game_specialairs3s", lucina_sspecial3air, smashline::Priority::Default)
+        .game_acmd("game_catch", lucina_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", lucina_dashgrab, smashline::Priority::Default)
+        .install();
 }

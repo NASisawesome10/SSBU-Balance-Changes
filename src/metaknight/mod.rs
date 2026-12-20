@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "metaknight", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn metaknight_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -58,8 +56,7 @@ unsafe fn metaknight_nair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn metaknight_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -124,8 +121,7 @@ unsafe fn metaknight_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn metaknight_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -152,8 +148,7 @@ unsafe fn metaknight_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn metaknight_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -180,8 +175,7 @@ unsafe fn metaknight_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_attackhi4", category = ACMD_GAME)]
-unsafe fn metaknight_usmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_usmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -243,8 +237,7 @@ unsafe fn metaknight_usmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_attacklw4", category = ACMD_GAME)]
-unsafe fn metaknight_dsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_dsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 2.0);
             if macros::is_excute(fighter) {
@@ -276,8 +269,7 @@ unsafe fn metaknight_dsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_specialnspin", category = ACMD_GAME)]
-unsafe fn metaknight_nspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_nspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::ATTACK(fighter, 0, 0, Hash40::new("top"), 
@@ -300,8 +292,7 @@ unsafe fn metaknight_nspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_specialsdrill", category = ACMD_GAME)]
-unsafe fn metaknight_sspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_sspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             JostleModule::set_status(fighter.module_accessor, false);
@@ -341,8 +332,7 @@ unsafe fn metaknight_sspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_specialhi", category = ACMD_GAME)]
-unsafe fn metaknight_uspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_uspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
                 WorkModule::on_flag(fighter.module_accessor, *FIGHTER_STATUS_SUPER_JUMP_PUNCH_FLAG_MOVE_TRANS);
@@ -425,8 +415,7 @@ unsafe fn metaknight_uspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_specialhiloop", category = ACMD_GAME)]
-unsafe fn metaknight_uspecialloop(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_uspecialloop(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
                 WorkModule::on_flag(fighter.module_accessor, *FIGHTER_STATUS_SUPER_JUMP_PUNCH_FLAG_MOVE_TRANS);
@@ -475,8 +464,7 @@ unsafe fn metaknight_uspecialloop(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_throwb", category = ACMD_GAME)]
-unsafe fn metaknight_bthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_bthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
                 macros::ATTACK_ABS(fighter, *FIGHTER_ATTACK_ABSOLUTE_KIND_THROW, 0, 
@@ -516,8 +504,7 @@ unsafe fn metaknight_bthrow(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "metaknight", script = "game_throwhi", category = ACMD_GAME)]
-unsafe fn metaknight_uthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn metaknight_uthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(fighter.lua_state_agent, 1.0);
             if macros::is_excute(fighter) {
@@ -550,18 +537,18 @@ unsafe fn metaknight_uthrow(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        metaknight_nair, 
-        metaknight_bair, 
-        metaknight_uair, 
-        metaknight_dair, 
-        metaknight_usmash, 
-        metaknight_dsmash, 
-        metaknight_nspecial, 
-        metaknight_sspecial, 
-        metaknight_uspecial, 
-        metaknight_uspecialloop, 
-        metaknight_bthrow, 
-        metaknight_uthrow
-    );
+    smashline::Agent::new("metaknight")
+        .game_acmd("game_attackairn", metaknight_nair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", metaknight_bair, smashline::Priority::Default)
+        .game_acmd("game_attackairhi", metaknight_uair, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", metaknight_dair, smashline::Priority::Default)
+        .game_acmd("game_attackhi4", metaknight_usmash, smashline::Priority::Default)
+        .game_acmd("game_attacklw4", metaknight_dsmash, smashline::Priority::Default)
+        .game_acmd("game_specialnspin", metaknight_nspecial, smashline::Priority::Default)
+        .game_acmd("game_specialsdrill", metaknight_sspecial, smashline::Priority::Default)
+        .game_acmd("game_specialhi", metaknight_uspecial, smashline::Priority::Default)
+        .game_acmd("game_specialhiloop", metaknight_uspecialloop, smashline::Priority::Default)
+        .game_acmd("game_throwb", metaknight_bthrow, smashline::Priority::Default)
+        .game_acmd("game_throwhi", metaknight_uthrow, smashline::Priority::Default)
+        .install();
 }

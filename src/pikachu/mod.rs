@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "pikachu", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn pikachu_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pikachu_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -68,8 +66,7 @@ unsafe fn pikachu_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pikachu", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn pikachu_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pikachu_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -104,8 +101,7 @@ unsafe fn pikachu_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pikachu", script = "game_attacks4", category = ACMD_GAME)]
-unsafe fn pikachu_fsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pikachu_fsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -153,8 +149,7 @@ unsafe fn pikachu_fsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pikachu", script = "effect_attacks4", category = ACMD_GAME)]
-unsafe fn pikachu_fsmash_fx(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pikachu_fsmash_fx(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 2.0);
             if macros::is_excute(fighter) {
@@ -182,8 +177,7 @@ unsafe fn pikachu_fsmash_fx(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pikachu", script = "game_specials", category = ACMD_GAME)]
-unsafe fn pikachu_sspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pikachu_sspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             //notify_event_msc_cmd(0x2127e37c07, *GROUND_CLIFF_CHECK_KIND_NONE);
@@ -213,8 +207,7 @@ unsafe fn pikachu_sspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pikachu", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn pikachu_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pikachu_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -238,8 +231,7 @@ unsafe fn pikachu_dashgrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "pikachu", script = "game_throwlw", category = ACMD_GAME)]
-unsafe fn pikachu_dthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn pikachu_dthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -271,13 +263,13 @@ unsafe fn pikachu_dthrow(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        pikachu_fair, 
-        pikachu_bair, 
-        pikachu_fsmash, 
-        pikachu_fsmash_fx, 
-        pikachu_sspecial, 
-        pikachu_dashgrab, 
-        pikachu_dthrow
-    );
+    smashline::Agent::new("pikachu")
+        .game_acmd("game_attackairf", pikachu_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", pikachu_bair, smashline::Priority::Default)
+        .game_acmd("game_attacks4", pikachu_fsmash, smashline::Priority::Default)
+        .game_acmd("effect_attacks4", pikachu_fsmash_fx, smashline::Priority::Default)
+        .game_acmd("game_specials", pikachu_sspecial, smashline::Priority::Default)
+        .game_acmd("game_catchdash", pikachu_dashgrab, smashline::Priority::Default)
+        .game_acmd("game_throwlw", pikachu_dthrow, smashline::Priority::Default)
+        .install();
 }

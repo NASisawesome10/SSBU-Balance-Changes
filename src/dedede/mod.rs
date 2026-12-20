@@ -6,12 +6,10 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 
-#[acmd_script( agent = "dedede", script = "game_attacklw3", category = ACMD_GAME)]
-unsafe fn dedede_dtilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_dtilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -31,8 +29,7 @@ unsafe fn dedede_dtilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "dedede", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn dedede_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -58,8 +55,7 @@ unsafe fn dedede_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "dedede", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn dedede_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -89,8 +85,7 @@ unsafe fn dedede_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "dedede", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn dedede_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -147,8 +142,7 @@ unsafe fn dedede_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "dedede", script = "game_attacks4", category = ACMD_GAME)]
-unsafe fn dedede_fsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_fsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 32.0);
             if macros::is_excute(fighter) {
@@ -203,8 +197,7 @@ unsafe fn dedede_fsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "dedede", script = "game_specialnstart", category = ACMD_GAME)]
-unsafe fn dedede_nspecialstart(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_nspecialstart(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
     sv_animcmd::frame(lua_state, 2.0);
             macros::FT_MOTION_RATE(fighter, 0.8);
@@ -228,8 +221,7 @@ unsafe fn dedede_nspecialstart(fighter: &mut L2CAgentBase) {
             }}
 }
 
-#[acmd_script( agent = "dedede", script = "game_specialnloop", category = ACMD_GAME)]
-unsafe fn dedede_nspecialloop(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_nspecialloop(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             /*Intangibility on his head.*/ macros::HIT_NODE(fighter, Hash40::new("head"), *HIT_STATUS_XLU);
 
@@ -285,8 +277,7 @@ unsafe fn dedede_nspecialloop(fighter: &mut L2CAgentBase) {
             }}
 }
 
-#[acmd_script( agent = "dedede", script = "game_specialairnstart", category = ACMD_GAME)]
-unsafe fn dedede_nspecialstartair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_nspecialstartair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             /*Intangibility on his head.*/ macros::HIT_NODE(fighter, Hash40::new("head"), *HIT_STATUS_XLU);
 
@@ -307,8 +298,7 @@ unsafe fn dedede_nspecialstartair(fighter: &mut L2CAgentBase) {
             }}
 }
 
-#[acmd_script( agent = "dedede", script = "game_specialairnloop", category = ACMD_GAME)]
-unsafe fn dedede_nspecialloopair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_nspecialloopair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             /*Intangibility on his head.*/ macros::HIT_NODE(fighter, Hash40::new("head"), *HIT_STATUS_XLU);
 
@@ -364,8 +354,7 @@ unsafe fn dedede_nspecialloopair(fighter: &mut L2CAgentBase) {
             }}
 }
 
-#[acmd_script( agent = "dedede", script = "game_catch", category = ACMD_GAME)]
-unsafe fn dedede_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -389,8 +378,7 @@ unsafe fn dedede_standinggrab(fighter: &mut L2CAgentBase) {
             macros::FT_MOTION_RATE(fighter, 1.12);
 }
 
-#[acmd_script( agent = "dedede", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn dedede_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -414,8 +402,7 @@ unsafe fn dedede_dashgrab(fighter: &mut L2CAgentBase) {
             macros::FT_MOTION_RATE(fighter, 1.03);
 }
 
-#[acmd_script( agent = "dedede", script = "game_catchpivot", category = ACMD_GAME)]
-unsafe fn dedede_pivotgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn dedede_pivotgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 11.0);
             if macros::is_excute(fighter) {
@@ -438,18 +425,18 @@ unsafe fn dedede_pivotgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        dedede_dtilt, 
-        dedede_fair, 
-        dedede_bair, 
-        dedede_uair, 
-        dedede_fsmash, 
-        dedede_nspecialstart, 
-        dedede_nspecialloop, 
-        dedede_nspecialstartair, 
-        dedede_nspecialloopair, 
-        dedede_standinggrab, 
-        dedede_dashgrab, 
-        dedede_pivotgrab
-    );
+    smashline::Agent::new("dedede")
+        .game_acmd("game_attacklw3", dedede_dtilt, smashline::Priority::Default)
+        .game_acmd("game_attackairf", dedede_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", dedede_bair, smashline::Priority::Default)
+        .game_acmd("game_attackairhi", dedede_uair, smashline::Priority::Default)
+        .game_acmd("game_attacks4", dedede_fsmash, smashline::Priority::Default)
+        .game_acmd("game_specialnstart", dedede_nspecialstart, smashline::Priority::Default)
+        .game_acmd("game_specialnloop", dedede_nspecialloop, smashline::Priority::Default)
+        .game_acmd("game_specialairnstart", dedede_nspecialstartair, smashline::Priority::Default)
+        .game_acmd("game_specialairnloop", dedede_nspecialloopair, smashline::Priority::Default)
+        .game_acmd("game_catch", dedede_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", dedede_dashgrab, smashline::Priority::Default)
+        .game_acmd("game_catchpivot", dedede_pivotgrab, smashline::Priority::Default)
+        .install();
 }

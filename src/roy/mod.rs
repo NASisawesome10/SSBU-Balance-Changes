@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "roy", script = "game_catch", category = ACMD_GAME)]
-unsafe fn roy_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn roy_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -36,8 +34,7 @@ unsafe fn roy_standinggrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "roy", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn roy_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn roy_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -65,8 +62,8 @@ unsafe fn roy_dashgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        roy_standinggrab, 
-        roy_dashgrab
-    );
+    smashline::Agent::new("roy")
+        .game_acmd("game_catch", roy_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", roy_dashgrab, smashline::Priority::Default)
+        .install();
 }

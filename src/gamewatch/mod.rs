@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "gamewatch", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn gamewatch_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn gamewatch_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -57,8 +55,7 @@ unsafe fn gamewatch_ftilt(fighter: &mut L2CAgentBase) {
         }
 }
 
-#[acmd_script( agent = "gamewatch", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn gamewatch_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn gamewatch_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::HIT_NODE(fighter, Hash40::new("handr"), *HIT_STATUS_XLU);
@@ -111,8 +108,7 @@ unsafe fn gamewatch_utilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "gamewatch", script = "game_specialhi", category = ACMD_GAME)]
-unsafe fn gamewatch_uspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn gamewatch_uspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Active 3-4/9-18 → 5-6/11-15 (3.0 → 5.0)*/ sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -160,8 +156,7 @@ unsafe fn gamewatch_uspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "gamewatch", script = "game_specialairhi", category = ACMD_GAME)]
-unsafe fn gamewatch_uspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn gamewatch_uspecialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Active 3-4/9-18 → 5-6/11-15 (3.0 → 5.0)*/ sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -206,11 +201,10 @@ unsafe fn gamewatch_uspecialair(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        gamewatch_ftilt, 
-        gamewatch_utilt, 
-        gamewatch_uspecial, 
-        gamewatch_uspecialair
-
-    );
+    smashline::Agent::new("gamewatch")
+        .game_acmd("game_attacks3", gamewatch_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attackhi3", gamewatch_utilt, smashline::Priority::Default)
+        .game_acmd("game_specialhi", gamewatch_uspecial, smashline::Priority::Default)
+        .game_acmd("game_specialairhi", gamewatch_uspecialair, smashline::Priority::Default)
+        .install();
 }

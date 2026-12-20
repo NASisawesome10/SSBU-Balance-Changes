@@ -6,12 +6,10 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 
-#[acmd_script( agent = "ganon", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn ganon_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -69,8 +67,7 @@ unsafe fn ganon_utilt(fighter: &mut L2CAgentBase) {
         }
 }
 
-#[acmd_script( agent = "ganon", script = "game_attackdash", category = ACMD_GAME)]
-unsafe fn ganon_attackdash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_attackdash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -89,8 +86,7 @@ unsafe fn ganon_attackdash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ganon", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn ganon_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -193,8 +189,7 @@ unsafe fn ganon_nair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ganon", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn ganon_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -235,8 +230,7 @@ unsafe fn ganon_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ganon", script = "game_attacks4", category = ACMD_GAME)]
-unsafe fn ganon_fsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_fsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             ArticleModule::remove_exist(fighter.module_accessor, *FIGHTER_GANON_GENERATE_ARTICLE_SWORD, ArticleOperationTarget(*ARTICLE_OPE_TARGET_ALL));
@@ -281,8 +275,7 @@ unsafe fn ganon_fsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ganon", script = "game_specialsstart", category = ACMD_GAME)]
-unsafe fn ganon_sspecialstart(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_sspecialstart(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::ATTACK_ABS(fighter, *FIGHTER_ATTACK_ABSOLUTE_KIND_CATCH, 0, 4.0, 0, 10, 0, 100, 0.0, 1.0, *ATTACK_LR_CHECK_F, 0.0, true, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_S, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_NONE);
@@ -312,8 +305,7 @@ unsafe fn ganon_sspecialstart(fighter: &mut L2CAgentBase) {
 }
 
 
-#[acmd_script( agent = "ganon", script = "game_specialairsstart", category = ACMD_GAME)]
-unsafe fn ganon_sspecialstartair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_sspecialstartair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::ATTACK_ABS(fighter, *FIGHTER_ATTACK_ABSOLUTE_KIND_CATCH, 0, 4.0, 0, 10, 0, 100, 0.0, 1.0, *ATTACK_LR_CHECK_F, 0.0, true, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_S, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_NONE);
@@ -340,8 +332,7 @@ unsafe fn ganon_sspecialstartair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ganon", script = "game_specialhi", category = ACMD_GAME)]
-unsafe fn ganon_uspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_uspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 12.0);
             if macros::is_excute(fighter) {
@@ -395,8 +386,7 @@ unsafe fn ganon_uspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ganon", script = "game_specialairhi", category = ACMD_GAME)]
-unsafe fn ganon_uspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_uspecialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 12.0);
             if macros::is_excute(fighter) {
@@ -450,8 +440,7 @@ unsafe fn ganon_uspecialair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ganon", script = "game_speciallw", category = ACMD_GAME)]
-unsafe fn ganon_dspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_dspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             sv_animcmd::frame(lua_state, 10.0);
                 if macros::is_excute(fighter) {
@@ -482,8 +471,7 @@ unsafe fn ganon_dspecial(fighter: &mut L2CAgentBase) {
                 }
 }
 
-#[acmd_script( agent = "ganon", script = "game_specialairlw", category = ACMD_GAME)]
-unsafe fn ganon_dspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ganon_dspecialair(fighter: &mut L2CAgentBase) {
                 let lua_state = fighter.lua_state_agent;
             sv_animcmd::frame(lua_state, 16.0);
                 if macros::is_excute(fighter) {
@@ -509,20 +497,18 @@ unsafe fn ganon_dspecialair(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_agent_frames!(
-        //ganon_frame
-    );
-    smashline::install_acmd_scripts!(
-        ganon_utilt, 
-        ganon_attackdash, 
-        ganon_nair, 
-        ganon_bair, 
-        ganon_fsmash, 
-        ganon_sspecialstart, 
-        ganon_sspecialstartair, 
-        ganon_uspecial, 
-        ganon_uspecialair, 
-        ganon_dspecial, 
-        ganon_dspecialair
-    );
+    // (no per-fighter frame callbacks enabled)
+    smashline::Agent::new("ganon")
+        .game_acmd("game_attackhi3", ganon_utilt, smashline::Priority::Default)
+        .game_acmd("game_attackdash", ganon_attackdash, smashline::Priority::Default)
+        .game_acmd("game_attackairn", ganon_nair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", ganon_bair, smashline::Priority::Default)
+        .game_acmd("game_attacks4", ganon_fsmash, smashline::Priority::Default)
+        .game_acmd("game_specialsstart", ganon_sspecialstart, smashline::Priority::Default)
+        .game_acmd("game_specialairsstart", ganon_sspecialstartair, smashline::Priority::Default)
+        .game_acmd("game_specialhi", ganon_uspecial, smashline::Priority::Default)
+        .game_acmd("game_specialairhi", ganon_uspecialair, smashline::Priority::Default)
+        .game_acmd("game_speciallw", ganon_dspecial, smashline::Priority::Default)
+        .game_acmd("game_specialairlw", ganon_dspecialair, smashline::Priority::Default)
+        .install();
 }

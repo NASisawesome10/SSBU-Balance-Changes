@@ -6,15 +6,13 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 use smash::phx::Vector2f;
 
-#[acmd_script( agent = "captain", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn captain_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn captain_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 0.812);
@@ -48,8 +46,7 @@ unsafe fn captain_utilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "captain", script = "game_attacklw3", category = ACMD_GAME)]
-unsafe fn captain_dtilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn captain_dtilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 11.0);
             if macros::is_excute(fighter) {
@@ -72,8 +69,7 @@ unsafe fn captain_dtilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "captain", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn captain_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn captain_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -138,8 +134,7 @@ unsafe fn captain_nair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "captain", script = "game_attackhi4", category = ACMD_GAME)]
-unsafe fn captain_usmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn captain_usmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 9.0);
             if macros::is_excute(fighter) {
@@ -198,8 +193,7 @@ unsafe fn captain_usmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "captain", script = "game_catch", category = ACMD_GAME)]
-unsafe fn captain_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn captain_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -221,8 +215,7 @@ unsafe fn captain_standinggrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "captain", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn captain_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn captain_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -245,12 +238,12 @@ unsafe fn captain_dashgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        captain_utilt, 
-        captain_dtilt, 
-        captain_nair, 
-        captain_usmash, 
-        captain_standinggrab, 
-        captain_dashgrab
-    );
+    smashline::Agent::new("captain")
+        .game_acmd("game_attackhi3", captain_utilt, smashline::Priority::Default)
+        .game_acmd("game_attacklw3", captain_dtilt, smashline::Priority::Default)
+        .game_acmd("game_attackairn", captain_nair, smashline::Priority::Default)
+        .game_acmd("game_attackhi4", captain_usmash, smashline::Priority::Default)
+        .game_acmd("game_catch", captain_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", captain_dashgrab, smashline::Priority::Default)
+        .install();
 }

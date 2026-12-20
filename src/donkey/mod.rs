@@ -6,12 +6,10 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 
-#[acmd_script( agent = "donkey", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn donkey_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 0.9);
@@ -41,8 +39,7 @@ unsafe fn donkey_ftilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_attacks3hi", category = ACMD_GAME)]
-unsafe fn donkey_ftilthi(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_ftilthi(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 0.91);
@@ -74,8 +71,7 @@ unsafe fn donkey_ftilthi(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_attacks3lw", category = ACMD_GAME)]
-unsafe fn donkey_ftiltlw(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_ftiltlw(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 0.91);
@@ -107,8 +103,7 @@ unsafe fn donkey_ftiltlw(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn donkey_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -132,8 +127,7 @@ unsafe fn donkey_utilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_attackdash", category = ACMD_GAME)]
-unsafe fn donkey_attackdash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_attackdash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 9.0);
             if macros::is_excute(fighter) {
@@ -155,8 +149,7 @@ unsafe fn donkey_attackdash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn donkey_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -210,8 +203,7 @@ unsafe fn donkey_nair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn donkey_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -252,8 +244,7 @@ unsafe fn donkey_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn donkey_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Active 6-10 → 5-11 (5.0 → 4.0)*/ sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -275,8 +266,7 @@ unsafe fn donkey_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn donkey_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Autocancels 1-2 50 onward → 1-3 and 40 onward (3.0 → 4.0)*/sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -302,8 +292,7 @@ unsafe fn donkey_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_attackhi4", category = ACMD_GAME)]
-unsafe fn donkey_usmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_usmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -338,8 +327,7 @@ unsafe fn donkey_usmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_specialn", category = ACMD_GAME)]
-unsafe fn donkey_nspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_nspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(fighter.lua_state_agent, 4.0);
             if macros::is_excute(fighter) {
@@ -393,8 +381,7 @@ unsafe fn donkey_nspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_specialnmax", category = ACMD_GAME, low_priority )]
-unsafe fn donkey_nspecialmax(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_nspecialmax(fighter: &mut L2CAgentBase) {
     sv_animcmd::frame(fighter.lua_state_agent, 9.0);
     sv_animcmd::execute(fighter.lua_state_agent, 9.0);
         if macros::is_excute(fighter) {
@@ -445,8 +432,7 @@ unsafe fn donkey_nspecialmax(fighter: &mut L2CAgentBase) {
     }
 }
 
-#[acmd_script( agent = "donkey", script = "game_specialhi", category = ACMD_GAME)]
-unsafe fn donkey_uspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_uspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -595,8 +581,7 @@ unsafe fn donkey_uspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_specialairhi", category = ACMD_GAME)]
-unsafe fn donkey_uspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_uspecialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             WorkModule::on_flag(fighter.module_accessor, /*Flag*/ *FIGHTER_DONKEY_STATUS_SPECIAL_HI_FLAG_GROUND_MOT_FRAME);
@@ -672,8 +657,7 @@ unsafe fn donkey_uspecialair(fighter: &mut L2CAgentBase) {
             macros::FT_MOTION_RATE(fighter, 1.0);
 }
 
-#[acmd_script( agent = "donkey", script = "game_specialairlw", category = ACMD_GAME)]
-unsafe fn donkey_dspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_dspecialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 19.0);
             if macros::is_excute(fighter) {
@@ -703,8 +687,7 @@ unsafe fn donkey_dspecialair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn donkey_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -726,8 +709,7 @@ unsafe fn donkey_dashgrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "donkey", script = "game_guardoff", category = ACMD_GAME)]
-unsafe fn donkey_shielddrop(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn donkey_shielddrop(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 2.2);
             if macros::is_excute(fighter) {
@@ -742,27 +724,24 @@ unsafe fn donkey_shielddrop(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_agent_frames!(
-        //donkey_frame
-    );
-    smashline::install_acmd_scripts!(
-        donkey_ftilt, 
-        donkey_ftilthi,
-        donkey_ftiltlw, 
-        donkey_utilt, 
-        donkey_attackdash, 
-        donkey_nair, 
-        donkey_bair, 
-        donkey_uair, 
-        donkey_dair, 
-        donkey_usmash, 
-        donkey_nspecial, 
-        donkey_nspecialmax, 
-        //donkey_nspecialair, 
-        donkey_uspecial, 
-        donkey_uspecialair, 
-        donkey_dspecialair, 
-        donkey_dashgrab, 
-        donkey_shielddrop
-    );
+    // (no per-fighter frame callbacks enabled)
+    smashline::Agent::new("donkey")
+        .game_acmd("game_attacks3", donkey_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attacks3hi", donkey_ftilthi, smashline::Priority::Default)
+        .game_acmd("game_attacks3lw", donkey_ftiltlw, smashline::Priority::Default)
+        .game_acmd("game_attackhi3", donkey_utilt, smashline::Priority::Default)
+        .game_acmd("game_attackdash", donkey_attackdash, smashline::Priority::Default)
+        .game_acmd("game_attackairn", donkey_nair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", donkey_bair, smashline::Priority::Default)
+        .game_acmd("game_attackairhi", donkey_uair, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", donkey_dair, smashline::Priority::Default)
+        .game_acmd("game_attackhi4", donkey_usmash, smashline::Priority::Default)
+        .game_acmd("game_specialn", donkey_nspecial, smashline::Priority::Default)
+        .game_acmd("game_specialnmax", donkey_nspecialmax, smashline::Priority::Low)
+        .game_acmd("game_specialhi", donkey_uspecial, smashline::Priority::Default)
+        .game_acmd("game_specialairhi", donkey_uspecialair, smashline::Priority::Default)
+        .game_acmd("game_specialairlw", donkey_dspecialair, smashline::Priority::Default)
+        .game_acmd("game_catchdash", donkey_dashgrab, smashline::Priority::Default)
+        .game_acmd("game_guardoff", donkey_shielddrop, smashline::Priority::Default)
+        .install();
 }

@@ -6,15 +6,13 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 use smash::phx::Vector2f;
 
-#[acmd_script( agent = "samusd", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn samusd_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn samusd_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             WorkModule::on_flag(fighter.module_accessor, /*Flag*/ *FIGHTER_STATUS_ATTACK_AIR_FLAG_ENABLE_LANDING);
@@ -75,8 +73,7 @@ unsafe fn samusd_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "samusd", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn samusd_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn samusd_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -130,8 +127,7 @@ unsafe fn samusd_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "samusd", script = "game_attacks4", category = ACMD_GAME)]
-unsafe fn samusd_fsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn samusd_fsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -157,8 +153,7 @@ unsafe fn samusd_fsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "samusd", script = "game_attacks4hi", category = ACMD_GAME)]
-unsafe fn samusd_fsmashhi(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn samusd_fsmashhi(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -180,8 +175,7 @@ unsafe fn samusd_fsmashhi(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "samusd", script = "game_attacks4lw", category = ACMD_GAME)]
-unsafe fn samusd_fsmashlw(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn samusd_fsmashlw(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -203,8 +197,7 @@ unsafe fn samusd_fsmashlw(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "samusd", script = "game_attackhi4", category = ACMD_GAME)]
-unsafe fn samusd_usmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn samusd_usmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -342,8 +335,7 @@ unsafe fn samusd_usmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "samusd", script = "game_throwb", category = ACMD_GAME)]
-unsafe fn samusd_bthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn samusd_bthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::ATTACK_ABS(fighter, *FIGHTER_ATTACK_ABSOLUTE_KIND_THROW, 0, 
@@ -370,13 +362,13 @@ unsafe fn samusd_bthrow(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        samusd_fair,
-        samusd_uair,  
-        samusd_fsmash, 
-        samusd_fsmashhi, 
-        samusd_fsmashlw, 
-        samusd_usmash, 
-        samusd_bthrow
-    );
+    smashline::Agent::new("samusd")
+        .game_acmd("game_attackairf", samusd_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairhi", samusd_uair, smashline::Priority::Default)
+        .game_acmd("game_attacks4", samusd_fsmash, smashline::Priority::Default)
+        .game_acmd("game_attacks4hi", samusd_fsmashhi, smashline::Priority::Default)
+        .game_acmd("game_attacks4lw", samusd_fsmashlw, smashline::Priority::Default)
+        .game_acmd("game_attackhi4", samusd_usmash, smashline::Priority::Default)
+        .game_acmd("game_throwb", samusd_bthrow, smashline::Priority::Default)
+        .install();
 }

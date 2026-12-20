@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "koopajr", script = "game_attack100end", category = ACMD_GAME)]
-unsafe fn koopajr_rapidjabfinisher(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_rapidjabfinisher(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -39,8 +37,7 @@ unsafe fn koopajr_rapidjabfinisher(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn koopajr_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -58,8 +55,7 @@ unsafe fn koopajr_ftilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attacks3hi", category = ACMD_GAME)]
-unsafe fn koopajr_ftilthi(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_ftilthi(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -77,8 +73,7 @@ unsafe fn koopajr_ftilthi(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attacks3lw", category = ACMD_GAME)]
-unsafe fn koopajr_ftiltlw(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_ftiltlw(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -97,8 +92,7 @@ unsafe fn koopajr_ftiltlw(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attacklw3", category = ACMD_GAME)]
-unsafe fn koopajr_dtilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_dtilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -155,8 +149,7 @@ unsafe fn koopajr_dtilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attackdash", category = ACMD_GAME)]
-unsafe fn koopajr_dashattack(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_dashattack(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -203,8 +196,7 @@ unsafe fn koopajr_dashattack(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn koopajr_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Active 7-8(9-13)(14-19) → 6-8(9-13)(14-19) (7.0 → 6.0)*/ sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -271,8 +263,7 @@ unsafe fn koopajr_nair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn koopajr_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -318,8 +309,7 @@ unsafe fn koopajr_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn koopajr_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 2.0);
             if macros::is_excute(fighter) {
@@ -358,8 +348,7 @@ unsafe fn koopajr_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_landingairlw", category = ACMD_GAME)]
-unsafe fn koopajr_dairlanding(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_dairlanding(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -375,8 +364,7 @@ unsafe fn koopajr_dairlanding(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attacks4", category = ACMD_GAME)]
-unsafe fn koopajr_fsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_fsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -416,8 +404,7 @@ unsafe fn koopajr_fsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attacks4hi", category = ACMD_GAME)]
-unsafe fn koopajr_fsmashhi(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_fsmashhi(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -457,8 +444,7 @@ unsafe fn koopajr_fsmashhi(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attacks4lw", category = ACMD_GAME)]
-unsafe fn koopajr_fsmashlw(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_fsmashlw(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -498,8 +484,7 @@ unsafe fn koopajr_fsmashlw(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_attackhi4", category = ACMD_GAME)]
-unsafe fn koopajr_usmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_usmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -554,15 +539,13 @@ unsafe fn koopajr_usmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_specialnstart", category = ACMD_GAME)]
-unsafe fn koopajr_nspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_nspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
         /*0.84 → 1.0*/ macros::FT_MOTION_RATE(fighter, 1.0);
 }
 
-#[acmd_script( agent = "koopajr", script = "game_specials", category = ACMD_GAME)]
-unsafe fn koopajr_sspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_sspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             damage!(fighter, *MA_MSC_DAMAGE_DAMAGE_NO_REACTION, *DAMAGE_NO_REACTION_MODE_ALWAYS, 8.0);
@@ -577,8 +560,7 @@ unsafe fn koopajr_sspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_specialairs", category = ACMD_GAME)]
-unsafe fn koopajr_sspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_sspecialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             damage!(fighter, *MA_MSC_DAMAGE_DAMAGE_NO_REACTION, *DAMAGE_NO_REACTION_MODE_ALWAYS, 8.0);
@@ -593,8 +575,7 @@ unsafe fn koopajr_sspecialair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_specialslanding", category = ACMD_GAME)]
-unsafe fn koopajr_sspeciallanding(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_sspeciallanding(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             damage!(fighter, *MA_MSC_DAMAGE_DAMAGE_NO_REACTION, *DAMAGE_NO_REACTION_MODE_ALWAYS, 8.0);
@@ -609,8 +590,7 @@ unsafe fn koopajr_sspeciallanding(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_specialsspin", category = ACMD_GAME)]
-unsafe fn koopajr_sspecialspin(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_sspecialspin(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             JostleModule::set_status(fighter.module_accessor, false);
@@ -645,8 +625,7 @@ unsafe fn koopajr_sspecialspin(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_specialairsspin", category = ACMD_GAME)]
-unsafe fn koopajr_sspecialspinair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_sspecialspinair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             JostleModule::set_status(fighter.module_accessor, false);
@@ -686,8 +665,7 @@ unsafe fn koopajr_sspecialspinair(fighter: &mut L2CAgentBase) {
 
 // Return clown kart after being hit
 //#[fighter_frame_callback]
-#[fighter_frame( agent = FIGHTER_KIND_KOOPAJR )]
-fn koopajr_clownkartreturn(fighter: &mut L2CFighterCommon) {
+unsafe extern "C" fn koopajr_clownkartreturn(fighter: &mut L2CFighterCommon) {
     unsafe{
         if(WorkModule::is_flag(fighter.module_accessor, *FIGHTER_KOOPAJR_INSTANCE_WORK_ID_FLAG_SPECIAL_HI_INTERRUPT)){
             if(   StatusModule::status_kind(fighter.module_accessor) == smash::lib::lua_const::FIGHTER_STATUS_KIND_DAMAGE
@@ -709,8 +687,7 @@ fn koopajr_clownkartreturn(fighter: &mut L2CFighterCommon) {
     }
 }
 
-#[acmd_script( agent = "koopajr_remainclown", script = "game_specialhiclownfall", category = ACMD_GAME)]
-unsafe fn koopajr_uspecialclownfall(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_uspecialclownfall(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -730,8 +707,7 @@ unsafe fn koopajr_uspecialclownfall(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr_remainclown", script = "game_specialairhiclownfall", category = ACMD_GAME)]
-unsafe fn koopajr_uspecialclownfallair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_uspecialclownfallair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -751,8 +727,7 @@ unsafe fn koopajr_uspecialclownfallair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr_remainclown", script = "game_specialairhiburst", category = ACMD_GAME)]
-unsafe fn koopajr_uspecialburst(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_uspecialburst(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             VisibilityModule::set_whole(fighter.module_accessor, false);
@@ -769,8 +744,7 @@ unsafe fn koopajr_uspecialburst(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "koopajr", script = "game_throwb", category = ACMD_GAME)]
-unsafe fn koopajr_bthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn koopajr_bthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             /*KBG 70 → 75, Angle 45° → 40°*/ macros::ATTACK_ABS(fighter, *FIGHTER_ATTACK_ABSOLUTE_KIND_THROW, 0, 11.0, 40, 75, 0, 50, 0.0, 1.0, *ATTACK_LR_CHECK_F, 0.0, true, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_S, *COLLISION_SOUND_ATTR_NONE, *ATTACK_REGION_THROW);
@@ -794,36 +768,36 @@ unsafe fn koopajr_bthrow(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        koopajr_rapidjabfinisher, 
-        koopajr_ftilt, 
-        koopajr_ftilthi, 
-        koopajr_ftiltlw, 
-        koopajr_dtilt, 
-        koopajr_dashattack, 
-        koopajr_nair, 
-        koopajr_fair, 
-        koopajr_dair, 
-        koopajr_dairlanding, 
-        koopajr_fsmash, 
-        koopajr_fsmashhi, 
-        koopajr_fsmashlw, 
-        koopajr_usmash, 
-        koopajr_nspecial, 
-        koopajr_sspecial, 
-        koopajr_sspecialair, 
-        koopajr_sspeciallanding, 
-        koopajr_sspecialspin, 
-        koopajr_sspecialspinair, 
-        koopajr_uspecialclownfall, 
-        koopajr_uspecialclownfallair, 
-        koopajr_uspecialburst, 
-        koopajr_bthrow
-    );
+    smashline::Agent::new("koopajr")
+        .game_acmd("game_attack100end", koopajr_rapidjabfinisher, smashline::Priority::Default)
+        .game_acmd("game_attacks3", koopajr_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attacks3hi", koopajr_ftilthi, smashline::Priority::Default)
+        .game_acmd("game_attacks3lw", koopajr_ftiltlw, smashline::Priority::Default)
+        .game_acmd("game_attacklw3", koopajr_dtilt, smashline::Priority::Default)
+        .game_acmd("game_attackdash", koopajr_dashattack, smashline::Priority::Default)
+        .game_acmd("game_attackairn", koopajr_nair, smashline::Priority::Default)
+        .game_acmd("game_attackairf", koopajr_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", koopajr_dair, smashline::Priority::Default)
+        .game_acmd("game_landingairlw", koopajr_dairlanding, smashline::Priority::Default)
+        .game_acmd("game_attacks4", koopajr_fsmash, smashline::Priority::Default)
+        .game_acmd("game_attacks4hi", koopajr_fsmashhi, smashline::Priority::Default)
+        .game_acmd("game_attacks4lw", koopajr_fsmashlw, smashline::Priority::Default)
+        .game_acmd("game_attackhi4", koopajr_usmash, smashline::Priority::Default)
+        .game_acmd("game_specialnstart", koopajr_nspecial, smashline::Priority::Default)
+        .game_acmd("game_specials", koopajr_sspecial, smashline::Priority::Default)
+        .game_acmd("game_specialairs", koopajr_sspecialair, smashline::Priority::Default)
+        .game_acmd("game_specialslanding", koopajr_sspeciallanding, smashline::Priority::Default)
+        .game_acmd("game_specialsspin", koopajr_sspecialspin, smashline::Priority::Default)
+        .game_acmd("game_specialairsspin", koopajr_sspecialspinair, smashline::Priority::Default)
+        .game_acmd("game_throwb", koopajr_bthrow, smashline::Priority::Default)
+        .install();
+    smashline::Agent::new("koopajr_remainclown")
+        .game_acmd("game_specialhiclownfall", koopajr_uspecialclownfall, smashline::Priority::Default)
+        .game_acmd("game_specialairhiclownfall", koopajr_uspecialclownfallair, smashline::Priority::Default)
+        .game_acmd("game_specialairhiburst", koopajr_uspecialburst, smashline::Priority::Default)
+        .install();
 }
 
 pub fn install_agent_code() {
-    smashline::install_agent_frames!(
-        // koopajr_clownkartreturn
-    );
+    // (no per-fighter frame callbacks enabled)
 }

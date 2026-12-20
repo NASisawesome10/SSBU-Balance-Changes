@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "krool", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn krool_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn krool_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::HIT_NODE(fighter, Hash40::new("arml"), *HIT_STATUS_XLU);
@@ -56,8 +54,7 @@ unsafe fn krool_utilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "krool", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn krool_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn krool_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -103,8 +100,7 @@ unsafe fn krool_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "krool", script = "game_speciallwhit", category = ACMD_GAME)]
-unsafe fn krool_dspecialhit(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn krool_dspecialhit(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros:: WHOLE_HIT(fighter, *HIT_STATUS_INVINCIBLE);
@@ -146,8 +142,7 @@ unsafe fn krool_dspecialhit(fighter: &mut L2CAgentBase) {
             macros::FT_MOTION_RATE(fighter, 1.0);
 }
 
-#[acmd_script( agent = "krool", script = "game_speciallwturn", category = ACMD_GAME)]
-unsafe fn krool_dspecialhiturn(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn krool_dspecialhiturn(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             if macros::is_excute(fighter) {
@@ -190,8 +185,7 @@ unsafe fn krool_dspecialhiturn(fighter: &mut L2CAgentBase) {
         }
 }
 
-#[acmd_script( agent = "krool", script = "game_specialairlwhit", category = ACMD_GAME)]
-unsafe fn krool_dspecialhitair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn krool_dspecialhitair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::WHOLE_HIT(fighter, *HIT_STATUS_INVINCIBLE);
@@ -227,8 +221,7 @@ unsafe fn krool_dspecialhitair(fighter: &mut L2CAgentBase) {
             macros::FT_MOTION_RATE(fighter, 1.0);
 }
 
-#[acmd_script( agent = "krool", script = "game_specialairlwturn", category = ACMD_GAME)]
-unsafe fn krool_dspecialhitturnair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn krool_dspecialhitturnair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::WHOLE_HIT(fighter, *HIT_STATUS_INVINCIBLE);
@@ -270,12 +263,12 @@ unsafe fn krool_dspecialhitturnair(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        krool_utilt, 
-        krool_fair, 
-        krool_dspecialhit, 
-        krool_dspecialhiturn, 
-        krool_dspecialhitair, 
-        krool_dspecialhitturnair
-    );
+    smashline::Agent::new("krool")
+        .game_acmd("game_attackhi3", krool_utilt, smashline::Priority::Default)
+        .game_acmd("game_attackairf", krool_fair, smashline::Priority::Default)
+        .game_acmd("game_speciallwhit", krool_dspecialhit, smashline::Priority::Default)
+        .game_acmd("game_speciallwturn", krool_dspecialhiturn, smashline::Priority::Default)
+        .game_acmd("game_specialairlwhit", krool_dspecialhitair, smashline::Priority::Default)
+        .game_acmd("game_specialairlwturn", krool_dspecialhitturnair, smashline::Priority::Default)
+        .install();
 }

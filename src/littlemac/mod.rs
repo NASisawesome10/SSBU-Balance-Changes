@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "littlemac", script = "game_attack13", category = ACMD_GAME)]
-unsafe fn littlemac_jab3(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_jab3(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             // Removed to bring back his old jab, sv_animcmd::frame(lua_state, 1.0);
             // Removed to bring back his old jab, FT_MOTION_RATE(fighter, 1);
@@ -32,8 +30,7 @@ unsafe fn littlemac_jab3(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn littlemac_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
         sv_animcmd::frame(lua_state, 4.0);
@@ -84,8 +81,7 @@ unsafe fn littlemac_ftilt(fighter: &mut L2CAgentBase) {
         sv_animcmd::frame(lua_state, 30.0);
 }
 
-#[acmd_script( agent = "littlemac", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn littlemac_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -113,8 +109,7 @@ unsafe fn littlemac_utilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_attacklw3", category = ACMD_GAME)]
-unsafe fn littlemac_dtilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_dtilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -152,8 +147,7 @@ unsafe fn littlemac_dtilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_attackdash", category = ACMD_GAME)]
-unsafe fn littlemac_attackdash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_attackdash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -186,8 +180,7 @@ unsafe fn littlemac_attackdash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn littlemac_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -217,8 +210,7 @@ unsafe fn littlemac_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn littlemac_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Autocancels 36 onward → 1-4 and 33 onward (1.0 → 4.0)*/ sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -248,8 +240,7 @@ unsafe fn littlemac_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn littlemac_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -283,8 +274,7 @@ unsafe fn littlemac_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn littlemac_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -314,8 +304,7 @@ unsafe fn littlemac_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_attackhi4", category = ACMD_GAME)]
-unsafe fn littlemac_usmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_usmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -354,8 +343,7 @@ unsafe fn littlemac_usmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_cliffattack", category = ACMD_GAME)]
-unsafe fn littlemac_edgeattack(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_edgeattack(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 23.0);
             if macros::is_excute(fighter) {
@@ -369,8 +357,7 @@ unsafe fn littlemac_edgeattack(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_specialn2", category = ACMD_GAME)]
-unsafe fn littlemac_n2special(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_n2special(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Super Armor 8-9 → 2-9 (8.0 → 2.0)*/ sv_animcmd::frame(lua_state, 2.0);
             if macros::is_excute(fighter) {
@@ -410,8 +397,7 @@ unsafe fn littlemac_n2special(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_specialairn2", category = ACMD_GAME)]
-unsafe fn littlemac_n2specialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_n2specialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 9.0);
             if macros::is_excute(fighter) {
@@ -444,8 +430,7 @@ unsafe fn littlemac_n2specialair(fighter: &mut L2CAgentBase) {
 
 // Return side special after being hit
 //#[fighter_frame_callback]
-#[fighter_frame( agent = FIGHTER_KIND_LITTLEMAC )]
-fn littlemac_returnsspecial(fighter: &mut L2CFighterCommon) {
+unsafe extern "C" fn littlemac_returnsspecial(fighter: &mut L2CFighterCommon) {
     unsafe{
         if(WorkModule::is_flag(fighter.module_accessor, *FIGHTER_LITTLEMAC_INSTANCE_WORK_ID_FLAG_DISABLE_SPECIAL_S)){
             if(   StatusModule::status_kind(fighter.module_accessor) == smash::lib::lua_const::FIGHTER_STATUS_KIND_DAMAGE
@@ -464,8 +449,7 @@ fn littlemac_returnsspecial(fighter: &mut L2CFighterCommon) {
     }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_catch", category = ACMD_GAME)]
-unsafe fn littlemac_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -487,8 +471,7 @@ unsafe fn littlemac_standinggrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn littlemac_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Active 13-14 → 12-16 (12.0 → 11.0)*/ sv_animcmd::frame(lua_state, 11.0);
             if macros::is_excute(fighter) {
@@ -510,8 +493,7 @@ unsafe fn littlemac_dashgrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_catchturn", category = ACMD_GAME)]
-unsafe fn littlemac_pivotgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_pivotgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Active 14-15 → 13-16 (13.0 → 12.0)*/ sv_animcmd::frame(lua_state, 12.0);
             if macros::is_excute(fighter) {
@@ -533,8 +515,7 @@ unsafe fn littlemac_pivotgrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_catchattack", category = ACMD_GAME)]
-unsafe fn littlemac_pummel(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_pummel(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -548,8 +529,7 @@ unsafe fn littlemac_pummel(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_throwf", category = ACMD_GAME)]
-unsafe fn littlemac_fthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_fthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::ATTACK_ABS(fighter, *FIGHTER_ATTACK_ABSOLUTE_KIND_THROW, 0, 
@@ -575,8 +555,7 @@ unsafe fn littlemac_fthrow(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "littlemac", script = "game_throwu", category = ACMD_GAME)]
-unsafe fn littlemac_uthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn littlemac_uthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             /*KBG 105 → 120*/ macros::ATTACK_ABS(fighter, *FIGHTER_ATTACK_ABSOLUTE_KIND_THROW, 0, 
@@ -605,31 +584,28 @@ unsafe fn littlemac_uthrow(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        littlemac_jab3, 
-        littlemac_ftilt, 
-        littlemac_utilt, 
-        littlemac_dtilt, 
-        littlemac_attackdash, 
-        littlemac_fair, 
-        littlemac_bair, 
-        littlemac_uair, 
-        littlemac_dair, 
-        //littlemac_usmash, 
-        littlemac_edgeattack, 
-        littlemac_n2special, 
-        littlemac_n2specialair, 
-        littlemac_standinggrab, 
-        littlemac_dashgrab, 
-        littlemac_pivotgrab, 
-        littlemac_pummel, 
-        littlemac_fthrow, 
-        littlemac_uthrow
-    );
+    smashline::Agent::new("littlemac")
+        .game_acmd("game_attack13", littlemac_jab3, smashline::Priority::Default)
+        .game_acmd("game_attacks3", littlemac_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attackhi3", littlemac_utilt, smashline::Priority::Default)
+        .game_acmd("game_attacklw3", littlemac_dtilt, smashline::Priority::Default)
+        .game_acmd("game_attackdash", littlemac_attackdash, smashline::Priority::Default)
+        .game_acmd("game_attackairf", littlemac_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", littlemac_bair, smashline::Priority::Default)
+        .game_acmd("game_attackairhi", littlemac_uair, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", littlemac_dair, smashline::Priority::Default)
+        .game_acmd("game_cliffattack", littlemac_edgeattack, smashline::Priority::Default)
+        .game_acmd("game_specialn2", littlemac_n2special, smashline::Priority::Default)
+        .game_acmd("game_specialairn2", littlemac_n2specialair, smashline::Priority::Default)
+        .game_acmd("game_catch", littlemac_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", littlemac_dashgrab, smashline::Priority::Default)
+        .game_acmd("game_catchturn", littlemac_pivotgrab, smashline::Priority::Default)
+        .game_acmd("game_catchattack", littlemac_pummel, smashline::Priority::Default)
+        .game_acmd("game_throwf", littlemac_fthrow, smashline::Priority::Default)
+        .game_acmd("game_throwu", littlemac_uthrow, smashline::Priority::Default)
+        .install();
 }
 
 pub fn install_agent_code() {
-    smashline::install_agent_frames!(
-        littlemac_returnsspecial
-    );
+    smashline::Agent::new("littlemac").on_line(smashline::Main, littlemac_returnsspecial).install();
 }

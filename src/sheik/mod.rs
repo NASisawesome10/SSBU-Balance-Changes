@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "sheik", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn sheik_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn sheik_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -40,8 +38,7 @@ unsafe fn sheik_ftilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "sheik", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn sheik_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn sheik_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -85,8 +82,7 @@ unsafe fn sheik_utilt(fighter: &mut L2CAgentBase) {
             }macros::FT_MOTION_RATE(fighter, 0.7);
 }
 
-#[acmd_script( agent = "sheik", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn sheik_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn sheik_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -124,8 +120,7 @@ unsafe fn sheik_nair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "sheik", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn sheik_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn sheik_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -163,8 +158,7 @@ unsafe fn sheik_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "sheik", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn sheik_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn sheik_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -205,8 +199,7 @@ unsafe fn sheik_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "sheik", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn sheik_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn sheik_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -239,8 +232,7 @@ unsafe fn sheik_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "sheik", script = "game_attacks4", category = ACMD_GAME)]
-unsafe fn sheik_fsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn sheik_fsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -280,8 +272,7 @@ unsafe fn sheik_fsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "sheik", script = "game_attacklw4", category = ACMD_GAME)]
-unsafe fn sheik_dsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn sheik_dsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 2.0);
             if macros::is_excute(fighter) {
@@ -324,14 +315,14 @@ unsafe fn sheik_dsmash(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        sheik_ftilt, 
-        sheik_utilt, 
-        sheik_nair, 
-        sheik_fair, 
-        sheik_bair, 
-        sheik_uair, 
-        sheik_fsmash, 
-        sheik_dsmash
-    );
+    smashline::Agent::new("sheik")
+        .game_acmd("game_attacks3", sheik_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attackhi3", sheik_utilt, smashline::Priority::Default)
+        .game_acmd("game_attackairn", sheik_nair, smashline::Priority::Default)
+        .game_acmd("game_attackairf", sheik_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", sheik_bair, smashline::Priority::Default)
+        .game_acmd("game_attackairhi", sheik_uair, smashline::Priority::Default)
+        .game_acmd("game_attacks4", sheik_fsmash, smashline::Priority::Default)
+        .game_acmd("game_attacklw4", sheik_dsmash, smashline::Priority::Default)
+        .install();
 }

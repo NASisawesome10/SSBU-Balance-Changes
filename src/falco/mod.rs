@@ -1,10 +1,8 @@
 use smash::hash40;
 use smash::lib::lua_const::*;
 use smash::lua2cpp::L2CAgentBase;
-use smashline::*;
 
-#[acmd_script( agent = "falco_blaster_bullet", script = "game_fly", category = ACMD_GAME )]
-unsafe fn falco_laser(fighter : &mut L2CAgentBase) {
+unsafe extern "C" fn falco_laser(fighter : &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
     acmd!(lua_state, {
         if(is_excute){
@@ -16,7 +14,7 @@ unsafe fn falco_laser(fighter : &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        falco_laser
-    );
+    smashline::Agent::new("falco_blaster_bullet")
+        .game_acmd("game_fly", falco_laser, smashline::Priority::Default)
+        .install();
 }

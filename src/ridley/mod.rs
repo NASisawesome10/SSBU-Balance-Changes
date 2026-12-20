@@ -6,12 +6,10 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 
-#[acmd_script( agent = "ridley", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn ridley_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ridley_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 0.8);
@@ -37,8 +35,7 @@ unsafe fn ridley_ftilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ridley", script = "game_attacks3hi", category = ACMD_GAME)]
-unsafe fn ridley_ftilthi(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ridley_ftilthi(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 0.8);
@@ -66,8 +63,7 @@ unsafe fn ridley_ftilthi(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ridley", script = "game_attacks3lw", category = ACMD_GAME)]
-unsafe fn ridley_ftiltlw(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ridley_ftiltlw(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 0.8);
@@ -95,8 +91,7 @@ unsafe fn ridley_ftiltlw(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ridley", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn ridley_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ridley_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -179,8 +174,7 @@ unsafe fn ridley_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ridley", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn ridley_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ridley_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             WorkModule::on_flag(fighter.module_accessor, /*Flag*/ *FIGHTER_STATUS_ATTACK_AIR_FLAG_ENABLE_LANDING);
@@ -213,8 +207,7 @@ unsafe fn ridley_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ridley", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn ridley_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ridley_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -237,8 +230,7 @@ unsafe fn ridley_dashgrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "ridley", script = "game_catchturn", category = ACMD_GAME)]
-unsafe fn ridley_pivotgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ridley_pivotgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 11.0);
             if macros::is_excute(fighter) {
@@ -262,16 +254,14 @@ unsafe fn ridley_pivotgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_agent_frames!(
-        //ridley_frame
-    );
-    smashline::install_acmd_scripts!(
-        ridley_ftilt, 
-        ridley_ftilthi, 
-        ridley_ftiltlw, 
-        ridley_fair, 
-        ridley_bair, 
-        ridley_dashgrab, 
-        ridley_pivotgrab
-    );
+    // (no per-fighter frame callbacks enabled)
+    smashline::Agent::new("ridley")
+        .game_acmd("game_attacks3", ridley_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attacks3hi", ridley_ftilthi, smashline::Priority::Default)
+        .game_acmd("game_attacks3lw", ridley_ftiltlw, smashline::Priority::Default)
+        .game_acmd("game_attackairf", ridley_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", ridley_bair, smashline::Priority::Default)
+        .game_acmd("game_catchdash", ridley_dashgrab, smashline::Priority::Default)
+        .game_acmd("game_catchturn", ridley_pivotgrab, smashline::Priority::Default)
+        .install();
 }

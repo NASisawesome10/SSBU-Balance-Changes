@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "link", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn link_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn link_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -57,8 +55,7 @@ unsafe fn link_nair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "link", script = "game_catch", category = ACMD_GAME)]
-unsafe fn link_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn link_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -80,8 +77,7 @@ unsafe fn link_standinggrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "link", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn link_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn link_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -104,9 +100,9 @@ unsafe fn link_dashgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        link_nair, 
-        link_standinggrab, 
-        link_dashgrab
-    );
+    smashline::Agent::new("link")
+        .game_acmd("game_attackairn", link_nair, smashline::Priority::Default)
+        .game_acmd("game_catch", link_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", link_dashgrab, smashline::Priority::Default)
+        .install();
 }

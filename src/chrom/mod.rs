@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "chrom", script = "game_specials4hi", category = ACMD_GAME)]
-unsafe fn chrom_sspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn chrom_sspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -39,8 +37,7 @@ unsafe fn chrom_sspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "chrom", script = "game_specialhi2", category = ACMD_GAME)]
-unsafe fn chrom_uspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn chrom_uspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -119,8 +116,7 @@ unsafe fn chrom_uspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "chrom", script = "game_specialairhi2", category = ACMD_GAME)]
-unsafe fn chrom_uspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn chrom_uspecialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -199,8 +195,7 @@ unsafe fn chrom_uspecialair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "chrom", script = "game_catch", category = ACMD_GAME)]
-unsafe fn chrom_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn chrom_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -223,8 +218,7 @@ unsafe fn chrom_standinggrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "chrom", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn chrom_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn chrom_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -252,11 +246,11 @@ unsafe fn chrom_dashgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        chrom_sspecial, 
-        chrom_uspecial, 
-        chrom_uspecialair, 
-        chrom_standinggrab, 
-        chrom_dashgrab
-    );
+    smashline::Agent::new("chrom")
+        .game_acmd("game_specials4hi", chrom_sspecial, smashline::Priority::Default)
+        .game_acmd("game_specialhi2", chrom_uspecial, smashline::Priority::Default)
+        .game_acmd("game_specialairhi2", chrom_uspecialair, smashline::Priority::Default)
+        .game_acmd("game_catch", chrom_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", chrom_dashgrab, smashline::Priority::Default)
+        .install();
 }

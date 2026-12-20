@@ -6,12 +6,10 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 
-#[acmd_script( agent = "kamui", script = "game_attack12", category = ACMD_GAME)]
-unsafe fn kamui_jab2(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kamui_jab2(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -50,8 +48,7 @@ unsafe fn kamui_jab2(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "kamui", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn kamui_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kamui_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -74,8 +71,7 @@ unsafe fn kamui_ftilt(fighter: &mut L2CAgentBase) {
             macros::FT_MOTION_RATE(fighter, 0.87);
 }
 
-#[acmd_script( agent = "kamui", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn kamui_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kamui_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 9.0);
             if macros::is_excute(fighter) {
@@ -107,8 +103,7 @@ unsafe fn kamui_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "kamui", script = "game_attacks4", category = ACMD_GAME)]
-unsafe fn kamui_fsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kamui_fsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;   
             if macros::is_excute(fighter) {
             //methodlib::L2CValue::as_hash()const(Hash40::new("drag1"), *ATTACK_DIRECTION_X, *ATTACK_DIRECTION_Z, *ATTACK_DIRECTION_Y);
@@ -147,8 +142,7 @@ unsafe fn kamui_fsmash(fighter: &mut L2CAgentBase) {
             macros::FT_MOTION_RATE(fighter, 1.2);
 }
 
-#[acmd_script( agent = "kamui", script = "game_attacklw4", category = ACMD_GAME)]
-unsafe fn kamui_dsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kamui_dsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 9.0);
             if macros::is_excute(fighter) {
@@ -174,8 +168,7 @@ unsafe fn kamui_dsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "kamui", script = "game_specialairsattack", category = ACMD_GAME)]
-unsafe fn kamui_sspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kamui_sspecialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             //methodlib::L2CValue::as_hash()const(Hash40::new("drag1"), *ATTACK_DIRECTION_X, *ATTACK_DIRECTION_Z, *ATTACK_DIRECTION_Y);
@@ -203,15 +196,11 @@ unsafe fn kamui_sspecialair(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_agent_frames!(
-        //kamui_frame
-    );
-    smashline::install_acmd_scripts!(
-        kamui_jab2, 
-        kamui_ftilt, 
-        kamui_fair, 
-        //kamui_fsmash, 
-        kamui_dsmash, 
-        //kamui_sspecialair
-    );
+    // (no per-fighter frame callbacks enabled)
+    smashline::Agent::new("kamui")
+        .game_acmd("game_attack12", kamui_jab2, smashline::Priority::Default)
+        .game_acmd("game_attacks3", kamui_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attackairf", kamui_fair, smashline::Priority::Default)
+        .game_acmd("game_attacklw4", kamui_dsmash, smashline::Priority::Default)
+        .install();
 }

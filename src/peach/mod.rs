@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "peach", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn peach_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn peach_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 9.0);
             if macros::is_excute(fighter) {
@@ -31,8 +29,7 @@ unsafe fn peach_utilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "peach", script = "game_attacklw3", category = ACMD_GAME)]
-unsafe fn peach_dtilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn peach_dtilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -60,8 +57,7 @@ unsafe fn peach_dtilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "peach", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn peach_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn peach_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 12.0);
             if macros::is_excute(fighter) {
@@ -100,8 +96,7 @@ unsafe fn peach_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "peach", script = "game_catch", category = ACMD_GAME)]
-unsafe fn peach_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn peach_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -123,8 +118,7 @@ unsafe fn peach_standinggrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "peach", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn peach_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn peach_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -146,8 +140,7 @@ unsafe fn peach_dashgrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "peach", script = "game_catchturn", category = ACMD_GAME)]
-unsafe fn peach_pivotgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn peach_pivotgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 9.0);
             if macros::is_excute(fighter) {
@@ -170,12 +163,12 @@ unsafe fn peach_pivotgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        peach_utilt, 
-        peach_dtilt, 
-        peach_dair, 
-        peach_standinggrab, 
-        peach_dashgrab, 
-        peach_pivotgrab
-    );
+    smashline::Agent::new("peach")
+        .game_acmd("game_attackhi3", peach_utilt, smashline::Priority::Default)
+        .game_acmd("game_attacklw3", peach_dtilt, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", peach_dair, smashline::Priority::Default)
+        .game_acmd("game_catch", peach_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", peach_dashgrab, smashline::Priority::Default)
+        .game_acmd("game_catchturn", peach_pivotgrab, smashline::Priority::Default)
+        .install();
 }

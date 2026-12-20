@@ -6,15 +6,13 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 use smash::phx::Vector2f;
 
-#[acmd_script( agent = "yoshi", script = "game_jumpaerialfront", category = ACMD_GAME)]
-unsafe fn yoshi_doublejumpf(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn yoshi_doublejumpf(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -27,8 +25,7 @@ unsafe fn yoshi_doublejumpf(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "yoshi", script = "game_jumpaerialback", category = ACMD_GAME)]
-unsafe fn yoshi_doublejumpb(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn yoshi_doublejumpb(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -41,8 +38,7 @@ unsafe fn yoshi_doublejumpb(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "yoshi", script = "game_attacklw3", category = ACMD_GAME)]
-unsafe fn yoshi_dtilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn yoshi_dtilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 1.1);
@@ -68,8 +64,7 @@ unsafe fn yoshi_dtilt(fighter: &mut L2CAgentBase) {
             macros::FT_MOTION_RATE(fighter, 0.9);
 }
 
-#[acmd_script( agent = "yoshi", script = "game_attackdash", category = ACMD_GAME)]
-unsafe fn yoshi_dashattack(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn yoshi_dashattack(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -98,8 +93,7 @@ unsafe fn yoshi_dashattack(fighter: &mut L2CAgentBase) {
             macros::FT_MOTION_RATE(fighter, 0.8);
 }
 
-#[acmd_script( agent = "yoshi", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn yoshi_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn yoshi_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Active 3-4(5-11/12-25) → 5-6(7-11/12-21) (3.0 → 5.0)*/ sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -130,8 +124,7 @@ unsafe fn yoshi_nair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "yoshi", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn yoshi_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn yoshi_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -155,8 +148,7 @@ unsafe fn yoshi_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "yoshi", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn yoshi_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn yoshi_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             sv_animcmd::frame(lua_state, 14.0);
             if macros::is_excute(fighter) {
@@ -219,8 +211,7 @@ unsafe fn yoshi_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "yoshi", script = "game_specialsloop", category = ACMD_GAME)]
-unsafe fn yoshi_sspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn yoshi_sspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             /*Now has heavy armor of 15% while the hitboxes are out.*/ damage!(fighter, *MA_MSC_DAMAGE_DAMAGE_NO_REACTION, *DAMAGE_NO_REACTION_MODE_ALWAYS, 15.0);
@@ -235,8 +226,7 @@ unsafe fn yoshi_sspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "yoshi", script = "game_specialairsloop", category = ACMD_GAME)]
-unsafe fn yoshi_sspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn yoshi_sspecialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             /*Now has heavy armor of 15% while the hitboxes are out.*/ damage!(fighter, *MA_MSC_DAMAGE_DAMAGE_NO_REACTION, *DAMAGE_NO_REACTION_MODE_ALWAYS, 15.0);
@@ -252,14 +242,14 @@ unsafe fn yoshi_sspecialair(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        yoshi_doublejumpf, 
-        yoshi_doublejumpb, 
-        yoshi_dtilt, 
-        yoshi_dashattack, 
-        yoshi_nair, 
-        yoshi_dair, 
-        yoshi_sspecial, 
-        yoshi_sspecialair
-    );
+    smashline::Agent::new("yoshi")
+        .game_acmd("game_jumpaerialfront", yoshi_doublejumpf, smashline::Priority::Default)
+        .game_acmd("game_jumpaerialback", yoshi_doublejumpb, smashline::Priority::Default)
+        .game_acmd("game_attacklw3", yoshi_dtilt, smashline::Priority::Default)
+        .game_acmd("game_attackdash", yoshi_dashattack, smashline::Priority::Default)
+        .game_acmd("game_attackairn", yoshi_nair, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", yoshi_dair, smashline::Priority::Default)
+        .game_acmd("game_specialsloop", yoshi_sspecial, smashline::Priority::Default)
+        .game_acmd("game_specialairsloop", yoshi_sspecialair, smashline::Priority::Default)
+        .install();
 }

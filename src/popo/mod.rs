@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "popo", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn popo_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -40,8 +38,7 @@ unsafe fn popo_nair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "nana", script = "game_attackairn_nana", category = ACMD_GAME)]
-unsafe fn popo_nair_nana(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_nair_nana(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 6.0);
             if macros::is_excute(fighter) {
@@ -68,8 +65,7 @@ unsafe fn popo_nair_nana(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "popo", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn popo_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -99,8 +95,7 @@ unsafe fn popo_fair(fighter: &mut L2CAgentBase) {
             }
 }
 /*
-#[acmd_script( agent = "popo", script = "game_attackairf_nana", category = ACMD_GAME)]
-unsafe fn popo_fair_nana(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_fair_nana(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -166,8 +161,7 @@ unsafe fn popo_fair_nana(fighter: &mut L2CAgentBase) {
             }
 }
 */
-#[acmd_script( agent = "popo", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn popo_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -194,8 +188,7 @@ unsafe fn popo_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "nana", script = "game_attackairb_nana", category = ACMD_GAME)]
-unsafe fn popo_bair_nana(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_bair_nana(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -222,8 +215,7 @@ unsafe fn popo_bair_nana(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "popo", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn popo_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -246,8 +238,7 @@ unsafe fn popo_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "nana", script = "game_attackairhi_nana", category = ACMD_GAME)]
-unsafe fn popo_uair_nana(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_uair_nana(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 7.0);
             if macros::is_excute(fighter) {
@@ -270,8 +261,7 @@ unsafe fn popo_uair_nana(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "nana", script = "game_attackairlw_nana", category = ACMD_GAME)]
-unsafe fn popo_dair_nana(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_dair_nana(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -300,8 +290,7 @@ unsafe fn popo_dair_nana(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "popo_iceshot", script = "game_shoot", category = ACMD_GAME)]
-unsafe fn popo_iceshot(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_iceshot(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             macros::ATTACK(fighter, *WEAPON_POPO_ICE_SHOT_ATTACK_ID_MAIN as u64, 0, Hash40::new("top"), 
@@ -317,8 +306,7 @@ unsafe fn popo_iceshot(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "popo", script = "game_catch", category = ACMD_GAME)]
-unsafe fn popo_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 1.4);
@@ -343,8 +331,7 @@ unsafe fn popo_standinggrab(fighter: &mut L2CAgentBase) {
             }macros::FT_MOTION_RATE(fighter, 1.32);
 }
 
-#[acmd_script( agent = "popo", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn popo_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 1.285);
@@ -369,8 +356,7 @@ unsafe fn popo_dashgrab(fighter: &mut L2CAgentBase) {
             }macros::FT_MOTION_RATE(fighter, 1.21);
 }
 
-#[acmd_script( agent = "popo", script = "game_catchturn", category = ACMD_GAME)]
-unsafe fn popo_pivotgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn popo_pivotgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             macros::FT_MOTION_RATE(fighter, 1.125);
@@ -396,20 +382,22 @@ unsafe fn popo_pivotgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        popo_nair, 
-        popo_nair_nana, 
-        popo_fair, 
-        //popo_fair_nana, 
-        popo_bair, 
-        popo_bair_nana, 
-        popo_uair, 
-        popo_uair_nana, 
-        popo_dair_nana, 
-        popo_iceshot, 
-        //popo_sspecial, 
-        popo_standinggrab, 
-        popo_dashgrab, 
-        popo_pivotgrab
-    );
+    smashline::Agent::new("popo")
+        .game_acmd("game_attackairn", popo_nair, smashline::Priority::Default)
+        .game_acmd("game_attackairf", popo_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", popo_bair, smashline::Priority::Default)
+        .game_acmd("game_attackairhi", popo_uair, smashline::Priority::Default)
+        .game_acmd("game_catch", popo_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", popo_dashgrab, smashline::Priority::Default)
+        .game_acmd("game_catchturn", popo_pivotgrab, smashline::Priority::Default)
+        .install();
+    smashline::Agent::new("nana")
+        .game_acmd("game_attackairn_nana", popo_nair_nana, smashline::Priority::Default)
+        .game_acmd("game_attackairb_nana", popo_bair_nana, smashline::Priority::Default)
+        .game_acmd("game_attackairhi_nana", popo_uair_nana, smashline::Priority::Default)
+        .game_acmd("game_attackairlw_nana", popo_dair_nana, smashline::Priority::Default)
+        .install();
+    smashline::Agent::new("popo_iceshot")
+        .game_acmd("game_shoot", popo_iceshot, smashline::Priority::Default)
+        .install();
 }

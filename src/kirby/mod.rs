@@ -6,15 +6,13 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 use smash::phx::Vector2f;
 
-#[acmd_script( agent = "kirby", script = "game_attackhi3", category = ACMD_GAME)]
-unsafe fn kirby_utilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kirby_utilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -47,8 +45,7 @@ unsafe fn kirby_utilt(fighter: &mut L2CAgentBase) {
         }
 }
 
-#[acmd_script( agent = "kirby", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn kirby_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kirby_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 10.0);
             if macros::is_excute(fighter) {
@@ -93,8 +90,7 @@ unsafe fn kirby_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "kirby", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn kirby_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kirby_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -122,8 +118,7 @@ unsafe fn kirby_bair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "kirby", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn kirby_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kirby_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 18.0);
             if macros::is_excute(fighter) {
@@ -157,8 +152,7 @@ unsafe fn kirby_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "kirby", script = "game_speciallwtoground", category = ACMD_GAME)]
-unsafe fn kirby_dspeciallanding(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kirby_dspeciallanding(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             //methodlib::L2CValue::as_hash()const(*FIGHTER_KIRBY_GENERATE_ARTICLE_STONE, Hash40::new("special_lw_to_ground"));
@@ -180,8 +174,7 @@ unsafe fn kirby_dspeciallanding(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "kirby", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn kirby_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kirby_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -203,8 +196,7 @@ unsafe fn kirby_dashgrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "kirby", script = "game_throwhi", category = ACMD_GAME)]
-unsafe fn kirby_uthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn kirby_uthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -246,13 +238,13 @@ unsafe fn kirby_uthrow(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        kirby_utilt, 
-        kirby_fair, 
-        kirby_bair, 
-        kirby_dair, 
-        kirby_dspeciallanding, 
-        kirby_dashgrab, 
-        kirby_uthrow
-    );
+    smashline::Agent::new("kirby")
+        .game_acmd("game_attackhi3", kirby_utilt, smashline::Priority::Default)
+        .game_acmd("game_attackairf", kirby_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", kirby_bair, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", kirby_dair, smashline::Priority::Default)
+        .game_acmd("game_speciallwtoground", kirby_dspeciallanding, smashline::Priority::Default)
+        .game_acmd("game_catchdash", kirby_dashgrab, smashline::Priority::Default)
+        .game_acmd("game_throwhi", kirby_uthrow, smashline::Priority::Default)
+        .install();
 }

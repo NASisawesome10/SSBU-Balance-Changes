@@ -6,15 +6,13 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 use smash::phx::Vector2f;
 
-#[acmd_script( agent = "luigi", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn luigi_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn luigi_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 2.0);
             if macros::is_excute(fighter) {
@@ -45,8 +43,7 @@ unsafe fn luigi_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "luigi", script = "game_speciallw", category = ACMD_GAME)]
-unsafe fn luigi_dspecial(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn luigi_dspecial(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Invincibility 1-7 → 4-10*/ sv_animcmd::frame(lua_state, 4.0);
             //execute(8);
@@ -111,8 +108,7 @@ unsafe fn luigi_dspecial(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "luigi", script = "game_specialairlw", category = ACMD_GAME)]
-unsafe fn luigi_dspecialair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn luigi_dspecialair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         /*Invincibility 1-7 → 4-10*/ sv_animcmd::frame(lua_state, 4.0);
             //execute(8);
@@ -177,8 +173,7 @@ unsafe fn luigi_dspecialair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "luigi", script = "game_throwb", category = ACMD_GAME)]
-unsafe fn luigi_bthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn luigi_bthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if (ArticleModule::is_exist(fighter.module_accessor, *FIGHTER_LUIGI_GENERATE_ARTICLE_OBAKYUMU)) {
             //if WorkModule::is_flag(fighter.module_accessor, *FIGHTER_REFLET_INSTANCE_WORK_ID_FLAG_THUNDER_SWORD_ON) == true{;
@@ -214,8 +209,7 @@ unsafe fn luigi_bthrow(fighter: &mut L2CAgentBase) {
         }
 }
 
-#[acmd_script( agent = "luigi", script = "game_throwhi", category = ACMD_GAME)]
-unsafe fn luigi_uthrow(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn luigi_uthrow(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if (ArticleModule::is_exist(fighter.module_accessor, *FIGHTER_LUIGI_GENERATE_ARTICLE_OBAKYUMU)) {
             //if WorkModule::is_flag(fighter.module_accessor, *FIGHTER_REFLET_INSTANCE_WORK_ID_FLAG_THUNDER_SWORD_ON) == true{;
@@ -255,11 +249,11 @@ unsafe fn luigi_uthrow(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        luigi_uair, 
-        luigi_dspecial, 
-        luigi_dspecialair, 
-        luigi_bthrow, 
-        luigi_uthrow
-    );
+    smashline::Agent::new("luigi")
+        .game_acmd("game_attackairhi", luigi_uair, smashline::Priority::Default)
+        .game_acmd("game_speciallw", luigi_dspecial, smashline::Priority::Default)
+        .game_acmd("game_specialairlw", luigi_dspecialair, smashline::Priority::Default)
+        .game_acmd("game_throwb", luigi_bthrow, smashline::Priority::Default)
+        .game_acmd("game_throwhi", luigi_uthrow, smashline::Priority::Default)
+        .install();
 }

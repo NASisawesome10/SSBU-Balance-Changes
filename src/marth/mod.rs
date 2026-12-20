@@ -6,14 +6,12 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 
-#[acmd_script( agent = "marth", script = "game_attack11", category = ACMD_GAME)]
-unsafe fn marth_jab1(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_jab1(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -39,8 +37,7 @@ unsafe fn marth_jab1(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_attack12", category = ACMD_GAME)]
-unsafe fn marth_jab2(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_jab2(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -62,8 +59,7 @@ unsafe fn marth_jab2(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_attacks3", category = ACMD_GAME)]
-unsafe fn marth_ftilt(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_ftilt(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -85,8 +81,7 @@ unsafe fn marth_ftilt(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_attackdash", category = ACMD_GAME)]
-unsafe fn marth_dashattack(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_dashattack(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 13.0);
             if macros::is_excute(fighter) {
@@ -124,8 +119,7 @@ unsafe fn marth_dashattack(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_attackairf", category = ACMD_GAME)]
-unsafe fn marth_fair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_fair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
             if macros::is_excute(fighter) {
             WorkModule::on_flag(fighter.module_accessor, /*Flag*/ *FIGHTER_STATUS_ATTACK_AIR_FLAG_ENABLE_LANDING);
@@ -154,8 +148,7 @@ unsafe fn marth_fair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_attackairb", category = ACMD_GAME)]
-unsafe fn marth_bair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_bair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -186,8 +179,7 @@ unsafe fn marth_bair(fighter: &mut L2CAgentBase) {
     }
 }
 
-#[acmd_script( agent = "marth", script = "game_attackairhi", category = ACMD_GAME)]
-unsafe fn marth_uair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_uair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -221,8 +213,7 @@ unsafe fn marth_uair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_attackairlw", category = ACMD_GAME)]
-unsafe fn marth_dair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_dair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -262,8 +253,7 @@ unsafe fn marth_dair(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_attacks4", category = ACMD_GAME)]
-unsafe fn marth_fsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_fsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 3.0);
             if macros::is_excute(fighter) {
@@ -294,8 +284,7 @@ unsafe fn marth_fsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_attackhi4", category = ACMD_GAME)]
-unsafe fn marth_usmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_usmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -329,8 +318,7 @@ unsafe fn marth_usmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_attacklw4", category = ACMD_GAME)]
-unsafe fn marth_dsmash(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_dsmash(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 4.0);
             if macros::is_excute(fighter) {
@@ -386,8 +374,7 @@ unsafe fn marth_dsmash(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_specials3s", category = ACMD_GAME)]
-unsafe fn marth_sspecial3(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_sspecial3(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -418,8 +405,7 @@ unsafe fn marth_sspecial3(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_specialairs3s", category = ACMD_GAME)]
-unsafe fn marth_sspecial3air(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_sspecial3air(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 1.0);
             if macros::is_excute(fighter) {
@@ -450,8 +436,7 @@ unsafe fn marth_sspecial3air(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_catch", category = ACMD_GAME)]
-unsafe fn marth_standinggrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_standinggrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -473,8 +458,7 @@ unsafe fn marth_standinggrab(fighter: &mut L2CAgentBase) {
             }
 }
 
-#[acmd_script( agent = "marth", script = "game_catchdash", category = ACMD_GAME)]
-unsafe fn marth_dashgrab(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn marth_dashgrab(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 8.0);
             if macros::is_excute(fighter) {
@@ -497,21 +481,21 @@ unsafe fn marth_dashgrab(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        marth_jab1, 
-        marth_jab2, 
-        marth_ftilt,
-        marth_dashattack,
-        marth_fair, 
-        marth_bair, 
-        marth_uair, 
-        marth_dair, 
-        marth_fsmash, 
-        marth_usmash, 
-        marth_dsmash, 
-        marth_sspecial3, 
-        marth_sspecial3air, 
-        marth_standinggrab, 
-        marth_dashgrab
-    );
+    smashline::Agent::new("marth")
+        .game_acmd("game_attack11", marth_jab1, smashline::Priority::Default)
+        .game_acmd("game_attack12", marth_jab2, smashline::Priority::Default)
+        .game_acmd("game_attacks3", marth_ftilt, smashline::Priority::Default)
+        .game_acmd("game_attackdash", marth_dashattack, smashline::Priority::Default)
+        .game_acmd("game_attackairf", marth_fair, smashline::Priority::Default)
+        .game_acmd("game_attackairb", marth_bair, smashline::Priority::Default)
+        .game_acmd("game_attackairhi", marth_uair, smashline::Priority::Default)
+        .game_acmd("game_attackairlw", marth_dair, smashline::Priority::Default)
+        .game_acmd("game_attacks4", marth_fsmash, smashline::Priority::Default)
+        .game_acmd("game_attackhi4", marth_usmash, smashline::Priority::Default)
+        .game_acmd("game_attacklw4", marth_dsmash, smashline::Priority::Default)
+        .game_acmd("game_specials3s", marth_sspecial3, smashline::Priority::Default)
+        .game_acmd("game_specialairs3s", marth_sspecial3air, smashline::Priority::Default)
+        .game_acmd("game_catch", marth_standinggrab, smashline::Priority::Default)
+        .game_acmd("game_catchdash", marth_dashgrab, smashline::Priority::Default)
+        .install();
 }

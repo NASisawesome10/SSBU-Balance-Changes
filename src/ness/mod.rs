@@ -6,15 +6,13 @@ use smash::app::lua_bind;
 use smash::app::lua_bind::*;
 use smash::app::sv_animcmd;
 use smash::lua2cpp::{L2CFighterCommon, L2CAgentBase};
-use smashline::*;
 use smash_script::*;
 use smash_script::macros;
 use smash::app::sv_kinetic_energy;
 use crate::FIGHTER_CUTIN_MANAGER_ADDR;
 use smash::phx::Vector2f;
 
-#[acmd_script( agent = "ness", script = "game_attackairn", category = ACMD_GAME)]
-unsafe fn ness_nair(fighter: &mut L2CAgentBase) {
+unsafe extern "C" fn ness_nair(fighter: &mut L2CAgentBase) {
     let lua_state = fighter.lua_state_agent;
         sv_animcmd::frame(lua_state, 5.0);
             if macros::is_excute(fighter) {
@@ -56,7 +54,7 @@ unsafe fn ness_nair(fighter: &mut L2CAgentBase) {
 }
 
 pub fn install() {
-    smashline::install_acmd_scripts!(
-        ness_nair
-    );
+    smashline::Agent::new("ness")
+        .game_acmd("game_attackairn", ness_nair, smashline::Priority::Default)
+        .install();
 }
