@@ -106,7 +106,7 @@ unsafe fn gamewatch_utilt(fighter: &mut L2CAgentBase) {
             }
         sv_animcmd::frame(lua_state, 24.0);
             if macros::is_excute(fighter) {
-            VisibilityModule::set_default_int64(fighter.module_accessor, hash40("lhand") as i64);
+            VisibilityModule::set_default_int64(fighter.module_accessor, hash40("lhand"));
             //VisibilityModule::set_default_int64(fighter.module_accessor, Hash40::new("lhand") as i64);
             }
 }
