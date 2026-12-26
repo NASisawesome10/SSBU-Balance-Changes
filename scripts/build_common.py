@@ -7,10 +7,13 @@ spec lines (# comments ok):
    <field> <value> [expect <old>]       change the one occurrence of <field>; SKIPPED if the vanilla value != expect,
                                         or if the name occurs more than once in the file
    * <field> <value>                    change EVERY occurrence (e.g. one per fighter); entries equal to -1 ("unused") are skipped
+   * <field> = <expression>             same, but computed per entry from that entry's own fields. `old` is the current value;
+                                        other names are fields of the same entry; ceil/floor/min/max are available.
+                                        e.g.  * landing_frame_escape_air_slide = ceil(old / 2)
 Values are written in place (file layout never changes) into the mod folder; prints old -> new for each edit.
 Env: VANILLA_DIR (~/vanilla)  OUT_DIR (~/OpenSmash/mods/SSBU Balance Changes)
 """
-import os, sys
+import math, os, re, sys
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,6 +39,25 @@ for ln, raw in enumerate(spec.read_text().splitlines(), 1):
     if not line: continue
     if line.startswith("[") and line.endswith("]"): cur = line[1:-1]; continue
     p = line.split(); prc = load(cur); where = f"{spec.name}:{ln}"
+    m = re.match(r"^\*\s*(\w+)\s*=\s*(.+)$", line)
+    if m:                                                    # per-entry formula
+        field, expr = m.groups(); fh = bp.hash40(field)
+        names = set(re.findall(r"[A-Za-z_]\w*", expr)) - {"old", "ceil", "floor", "min", "max"}
+        hs = {n: bp.hash40(n) for n in names}
+        structs = [f for _, f in prc.structs() if fh in f]
+        if not structs: problems.append(f"{where}: '{field}' not found in {cur}.prc"); continue
+        changes, skipped, example = Counter(), 0, None
+        for f in structs:
+            old = prc.get(f[fh])[1]
+            if old == -1 or any(h not in f or prc.get(f[h])[1] == -1 for h in hs.values()): skipped += 1; continue
+            env = {"old": old, "ceil": math.ceil, "floor": math.floor, "min": min, "max": max,
+                   **{n: prc.get(f[h])[1] for n, h in hs.items()}}
+            new = eval(expr, {"__builtins__": {}}, env)
+            if prc.d[f[fh]] != 8: new = int(new)             # integer fields stay integers
+            prc.put(f[fh], str(new)); edits[cur] += 1
+            changes[f"{new - old:+g}"] += 1; example = example or (old, new)
+        print(f"  [{cur}] {field} = {expr}\n      on {sum(changes.values())} entries (skipped {skipped}); first entry {example[0]:g} -> {example[1]:g}; change per entry: {dict(changes.most_common(6))}")
+        continue
     if p[0] == "*":
         if len(p) != 3: sys.exit(f"ERROR: {where}: expected '* <field> <value>'")
         fh = bp.hash40(p[1]); offs = [f[fh] for _, f in prc.structs() if fh in f]

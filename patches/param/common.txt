@@ -11,8 +11,12 @@ damage_fly_reflect_speed_mul 0.75 expect 0.95
 landing_frame_escape_air 5 expect 10
 # DI: the param is in DEGREES. 0.17 rad = 9.74 deg (matches vanilla) -> 0.19 rad = 10.886 deg
 damage_fly_correction_max 10.886 expect 9.74
-# Shield stun: d * 0.8 * m + 2  ->  d * 0.6 * m + 2   (confirm shield_setoff_add is 2 with prc_find)
+# Shield stun: d * 0.8 * m + 2  ->  d * 0.6 * m + 2  (shield_setoff_add is 3 in the file = the README's +2, left alone)
 shield_setoff_mul 0.6 expect 0.8
+# ...projectiles use their own multiplier: scale it the same way (0.29 * 0.6 / 0.8)
+shield_setoff_mul_fighter_shot 0.2175 expect 0.29
+# Short hop aerial: window in which the game forces a short hop, 3 -> 2 frames (so full-hop aerials are easier).  (confirm)
+jump_no_aerial_frame 2 expect 3
 
 [battle_object]
 # Hitstun: k * 0.4 -> k * 0.43
@@ -25,3 +29,12 @@ damage_frame_mul 0.43 expect 0.4
 * escape_air_slide_hit_xlu_frame 3
 # Penalty air dodges start 3 frames later than the normal one in vanilla (3->6, 2->5, 4->7): keep that rule, now 6 for all.
 * escape_air_penalty_hit_xlu_frame 6
+# Directional air dodge END LAG -35% (rounded up), measured from the end of intangibility (hit_normal_frame).
+# The three anchors are the down / sideways / up totals; diagonals are interpolated by the game.
+# Mario example: down 71 -> 53, side 86 -> 63, up 115 -> 82.
+* escape_air_slide_d_stiff_frame = escape_air_slide_hit_normal_frame + ceil((old - escape_air_slide_hit_normal_frame) * 65 / 100)
+* escape_air_slide_stiff_frame   = escape_air_slide_hit_normal_frame + ceil((old - escape_air_slide_hit_normal_frame) * 65 / 100)
+* escape_air_slide_u_stiff_frame = escape_air_slide_hit_normal_frame + ceil((old - escape_air_slide_hit_normal_frame) * 65 / 100)
+# Directional air-dodge LANDING lag halved, rounded up (the neutral one is `landing_frame_escape_air` above)
+* landing_frame_escape_air_slide = ceil(old / 2)
+* landing_frame_escape_air_slide_max = ceil(old / 2)
