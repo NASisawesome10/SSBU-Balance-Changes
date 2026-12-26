@@ -1,0 +1,4 @@
+# Hand-written from suggest_motions matches (exact vanilla value).
+# Dr. Tornado: vanilla is 75, README said 74 -> builder applies the change as a delta (-12 => 63)
+special_lw cancel_frame 62 expect 74
+special_air_lw cancel_frame 62 expect 74

@@ -1,0 +1,3 @@
+# Hand-written from suggest_motions matches (exact vanilla value).
+special_s cancel_frame 35 expect 25    # Pikmin Throw
+special_air_s cancel_frame 35 expect 25

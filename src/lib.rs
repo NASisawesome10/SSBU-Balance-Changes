@@ -41,7 +41,7 @@
     //mod szerosuit;
     //mod wario;
     //mod snake;
-    //mod ike;
+    mod ike;
     //mod pzenigame;
     //mod pfushigisou;
     //mod plizardon;
@@ -144,7 +144,7 @@ pub fn main() {
     //szerosuit::install();
     //wario::install();
     //snake::install();
-    //ike::install();
+    ike::install();
     //pzenigame::install();
     //pfushigisou::install();
     //plizardon::install();

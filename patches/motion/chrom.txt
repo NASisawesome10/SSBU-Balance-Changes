@@ -1,0 +1,3 @@
+# Hand-written from suggest_motions matches (exact vanilla value).
+# Flare Blade (Max) 34 -> 50.  Candidates all vanilla 34; confirm which, then uncomment:
+#special_air_n_end_max cancel_frame 50 expect 34

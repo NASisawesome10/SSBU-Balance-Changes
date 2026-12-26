@@ -1,0 +1,2 @@
+# Hand-written from suggest_motions matches (exact vanilla value).
+special_air_s_blow cancel_frame 35 expect 47   # Jolt Haymaker (Air)

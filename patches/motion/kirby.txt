@@ -1,0 +1,6 @@
+# Kirby hand-written overrides (applied AFTER kirby.generated.txt, so these win).
+# Up Tilt: the value you actually set in-game is 20 (the README's 18 is outdated).
+attack_hi3 cancel_frame 20
+# Inhale: ground (generated) and air both go 52 -> 22 (intended, ~half a second faster).
+special_n_eat cancel_frame 22 expect 52
+special_air_n_eat cancel_frame 22 expect 52

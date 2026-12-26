@@ -11,3 +11,6 @@ target/
 
 # MSVC Windows builds of rustc generate these, which store debugging information
 *.pdb
+patches/*.md
+patches/motion/*.generated.txt
+patches/param/*.generated.txt

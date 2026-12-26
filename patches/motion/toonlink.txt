@@ -1,0 +1,3 @@
+# Hand-written from suggest_motions matches (exact vanilla value).
+special_lw cancel_frame 49 expect 37  # Bomb Pull
+special_air_lw cancel_frame 49 expect 37

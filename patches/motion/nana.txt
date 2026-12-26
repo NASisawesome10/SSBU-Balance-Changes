@@ -1,0 +1,3 @@
+# Hand-written from suggest_motions matches (exact vanilla value).
+special_n cancel_frame 46 expect 56    # Ice Shot
+special_air_n cancel_frame 46 expect 56
