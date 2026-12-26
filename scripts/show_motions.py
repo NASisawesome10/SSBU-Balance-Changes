@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""List a fighter's vanilla motions with their cancel_frame, filtered by a regex.
-Usage:  python3 scripts/show_motions.py roy '^special_(air_)?n'      (regex optional)
+"""List a fighter's VANILLA motions with cancel_frame (FAF) and intangibility frames (xlu_start / xlu_end).
+Usage:  python3 show_motions.py mario '^escape_air'        (regex optional; fighter = internal name)
 Env:    VANILLA_DIR (~/vanilla)  LABELS (~/smash-tools/Labels.txt)  YAMLIST
 """
 import os, re, shutil, subprocess, sys, tempfile
@@ -16,9 +16,13 @@ if not f.exists(): sys.exit(f"missing {f} -- run: bash scripts/extract_vanilla.s
 with tempfile.TemporaryDirectory() as td:
     y = Path(td) / "m.yml"
     subprocess.run([YAMLIST, "-l", LABELS, "-o", str(y), "disasm", str(f)], check=True)
-    cur = None
+    cur, vals = None, {}
+    def flush():
+        if cur and pat.search(cur) and vals:
+            print(f"{cur:38s} cancel_frame={vals.get('cancel_frame','-'):>3}  xlu_start={vals.get('xlu_start','-'):>3}  xlu_end={vals.get('xlu_end','-'):>3}")
     for l in y.read_text().splitlines():
         m = re.match(r"^  (\w+):\s*$", l)
-        if m: cur = m.group(1); continue
-        m = re.match(r"^      cancel_frame: (\d+)", l)
-        if m and cur and pat.search(cur): print(f"{cur:40s} {m.group(1)}")
+        if m: flush(); cur, vals = m.group(1), {}; continue
+        m = re.match(r"^      (cancel_frame|xlu_start|xlu_end): (\d+)", l)
+        if m: vals[m.group(1)] = m.group(2)
+    flush()
